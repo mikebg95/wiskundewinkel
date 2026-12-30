@@ -721,6 +721,18 @@ textarea.fld{resize:vertical;min-height:96px}
   .struck::after{transform:scaleX(1)}
   .steproute i{width:100%}
 }
+
+/* ── rustiger vormgeving ─────────────────────────────────────── */
+.page:not(#page-system):not(#page-logolab),.ftr{--mono:var(--body);--f-lbl:.88rem}
+.page:not(#page-system):not(#page-logolab) :is(.eyebrow,.cap,.t,.meta,.k,.who,.pmeta,.note,.fine,.rail span,.spec th,.figs figcaption,.plan>.tag),
+.rail span,.hero-fig .cap,.ftr h4{text-transform:none;letter-spacing:0}
+.page:not(#page-system):not(#page-logolab) .eyebrow{font-size:.95rem}
+.page:not(#page-system):not(#page-logolab) .eyebrow::before,.page:not(#page-system) .note::before,.medal,.tags:empty{display:none}
+.page:not(#page-system):not(#page-logolab) .note{color:var(--on-chalk-dim);font-size:.95rem;max-width:62ch}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);letter-spacing:-.035em}
+.shead:has(>div:first-child:empty){grid-template-columns:1fr}
+.shead>div:first-child:empty,.roomlist .n{display:none}
+#page-contact .ticks{--tc:var(--ultra)}
 </style>
 
 <!-- ══════════════════ HEADER ══════════════════ -->
@@ -751,17 +763,17 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="hero wrap">
     <div class="hero-grid">
       <div class="stack g32">
-        <div class="eyebrow">Projectdagen · voortgezet onderwijs</div>
-        <h1>Wiskunde<span class="l2">die je <span class="circled" data-circle>meemaakt<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22,46 C22,20 88,9 152,10 C224,11 282,22 281,45 C280,68 214,79 146,78 C74,77 20,66 21,42 C22,26 54,15 104,11"/></svg></span>.</span></h1>
-        <p class="lead">Wij komen naar jullie school en draaien een wiskundedag voor een hele jaarlaag. Teams, lokalen, een klok die loopt.</p>
+        <div class="eyebrow">Voor middelbare scholen</div>
+        <h1>Een wiskundedag voor de hele jaarlaag</h1>
+        <p class="lead">We komen een dagdeel naar jullie school. Leerlingen gaan in teams langs verschillende lokalen en spelen in elk lokaal een ander wiskundespel. Aan het eind is er een prijsuitreiking.</p>
         <div class="acts">
           <button class="btn btn-pri" data-go="contact">Plan een projectdag<i class="ar"></i></button>
-          <button class="btn btn-out" data-go="projectdag">Zo ziet een dag eruit<i class="ar"></i></button>
+          <button class="btn btn-out" data-go="projectdag">Hoe werkt zo'n dag?<i class="ar"></i></button>
         </div>
       </div>
       <figure class="hero-fig" style="margin:0">
         <img src="img/aula.jpg" alt="Een volle aula met leerlingen die gekleurde kaarten omhooghouden">
-        <figcaption class="cap">De gezamenlijke start</figcaption>
+        <figcaption class="cap">De start in de aula</figcaption>
       </figure>
     </div>
   </section>
@@ -769,7 +781,7 @@ textarea.fld{resize:vertical;min-height:96px}
   <!-- moving photo strip -->
   <section class="marquee" aria-label="Beelden van projectdagen">
     <div class="mq-track" id="mqtrack">
-      <img src="img/juichen.jpg" alt="Leerlingen juichen met opdrachtkaarten in de lucht">
+      <img src="img/juichen.jpg" alt="Een begeleider houdt een opdracht omhoog voor een groep leerlingen">
       <img src="img/redeneren.jpg" alt="Leerlingen tekenen een cirkelpatroon op een whiteboard">
       <img src="img/vloer.jpg" alt="Handen leggen rode kaarten in een route op de vloer">
       <img src="img/schrijven.jpg" alt="Een leerling vult een rasteropdracht in met een marker">
@@ -788,9 +800,9 @@ textarea.fld{resize:vertical;min-height:96px}
     <div class="wrap">
       <div class="rail">
         <div class="s"><b data-count="15" data-suffix="+">0</b><span>Scholen</span></div>
-        <div class="s"><b data-count="270">0</b><span>Leerlingen op één dag</span></div>
-        <div class="s"><b data-count="6">0</b><span>Lokalen</span></div>
-        <div class="s"><b data-count="2020">0</b><span>Opgericht</span></div>
+        <div class="s"><b data-count="270">0</b><span>Leerlingen op onze grootste dag</span></div>
+        <div class="s"><b data-count="6">0</b><span>Lokalen per dag, maximaal</span></div>
+        <div class="s"><b>2020</b><span>Opgericht</span></div>
       </div>
     </div>
   </section>
@@ -798,25 +810,25 @@ textarea.fld{resize:vertical;min-height:96px}
   <!-- how a day looks: photo-led, almost no words -->
   <section class="band">
     <div class="wrap stack g56">
-      <h2 style="font-size:var(--f-h2)">Zo ziet een dag eruit.</h2>
+      <h2 style="font-size:var(--f-h2)">Hoe een dag verloopt</h2>
       <div class="daygrid">
         <figure class="day">
           <img src="img/kring.jpg" alt="De hele jaarlaag verzamelt in een centrale ruimte">
-          <div class="no">01</div><h3>Start</h3>
-          <p>De hele jaarlaag in de aula. Teams worden gevormd.</p>
-          <span class="t">± 30 min</span>
+          <h3>Start</h3>
+          <p>Iedereen komt naar de aula. We leggen het spel uit en maken de teams.</p>
+          <span class="t">ongeveer 30 min</span>
         </figure>
         <figure class="day">
           <img src="img/samenwerken.jpg" alt="Teams spelen een minispel in een lokaal">
-          <div class="no">02</div><h3>Spelrondes</h3>
-          <p>Langs vier tot zes lokalen. Elk lokaal een ander spel.</p>
-          <span class="t">± 2 uur</span>
+          <h3>Spelrondes</h3>
+          <p>De teams gaan langs vier tot zes lokalen. In elk lokaal spelen ze een ander spel.</p>
+          <span class="t">ongeveer 2 uur</span>
         </figure>
         <figure class="day">
           <img src="img/finale.jpg" alt="De prijsuitreiking aan het einde van de dag">
-          <div class="no">03</div><h3>Finale</h3>
-          <p>Punten, winnaar, prijsuitreiking. Er wordt gejuicht.</p>
-          <span class="t">± 30 min</span>
+          <h3>Finale</h3>
+          <p>We tellen de punten op en het winnende team krijgt een prijs.</p>
+          <span class="t">ongeveer 30 min</span>
         </figure>
       </div>
     </div>
@@ -826,7 +838,7 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band chalk-2">
     <div class="wrap stack g56">
       <div class="headrow">
-        <h2 style="font-size:var(--f-h2)">Vier spellen.</h2>
+        <h2 style="font-size:var(--f-h2)">Onze spellen</h2>
         <button class="btn btn-out" data-go="spellen">Bekijk de spellen<i class="ar"></i></button>
       </div>
       <div class="gtiles" id="gamehome"></div>
@@ -840,16 +852,16 @@ textarea.fld{resize:vertical;min-height:96px}
         <div class="stack g40">
           <figure class="quote big" style="margin:0">
             <blockquote>Zoals mijn leerlingen het verwoorden na een lange rekendag: <span class="pull">„deze dag viel echt mee.”</span></blockquote>
-            <figcaption><b>Simone Peters</b>Wiskundedocente · Candea College, Duiven</figcaption>
+            <figcaption><b>Simone Peters</b>Wiskundedocente, Candea College Duiven</figcaption>
           </figure>
           <figure class="quote sm" style="margin:0">
             <blockquote>Nog meer enthousiasme bij de leerlingen, en rust bij de docenten. <span class="pull">Volgend jaar staat MATHLAND al bij ons in de agenda.</span></blockquote>
-            <figcaption><b>Marijn</b>Docent Engels · SC Delfland, Delft</figcaption>
+            <figcaption><b>Marijn</b>Docent Engels, SC Delfland Delft</figcaption>
           </figure>
         </div>
         <div class="stack g16">
-          <div class="eyebrow">15 scholen gingen jullie voor</div>
-          <p class="schoolline">Nuborgh College · Candea College · Dongemond College · Sint Maartenscollege · Purmerends Scholengroep · Da Vinci College · Insula College · SC Delfland · Montessori Lyceum Oostpoort · OSG Bijlmer · Montessori Lyceum Pax · Vossius Gymnasium · Groevenbeek · Dali College · VSO De Brouwerij</p>
+          <div class="eyebrow">Scholen waar we zijn geweest</div>
+          <p class="schoolline">Nuborgh College, Candea College, Dongemond College, Sint Maartenscollege, Purmerends Scholengroep, Da Vinci College, Insula College, SC Delfland, Montessori Lyceum Oostpoort, OSG Bijlmer, Montessori Lyceum Pax, Vossius Gymnasium, Groevenbeek, Dali College, VSO De Brouwerij</p>
         </div>
       </div>
     </div>
@@ -859,29 +871,29 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band ink">
     <div class="wrap stack g40">
       <div class="headrow">
-        <h2 style="font-size:var(--f-h2)">Probeer het zelf.</h2>
+        <h2 style="font-size:var(--f-h2)">Probeer zelf een puzzel</h2>
       </div>
       <div class="puzzle">
         <div class="pboard">
           <div class="ptop">
             <span class="ptot" id="ptot">0</span>
-            <span class="pmeta" id="pmeta">0 van 4 lokalen · doel 20</span>
+            <span class="pmeta" id="pmeta">0 van 4 lokalen, doel 20</span>
           </div>
           <div class="plan">
-            <span class="tag">Plattegrond · begane grond</span>
+            <span class="tag">Plattegrond</span>
             <div class="pgrid" id="pgrid" role="group" aria-label="Routepuzzel: kies vier aangrenzende lokalen"></div>
           </div>
           <button class="plink" id="preset" type="button">Opnieuw beginnen</button>
         </div>
         <div>
           <div class="pintro" id="pintro">
-            <p class="lead">Dit is een verdieping met negen lokalen. Loop een route langs vier lokalen die samen precies 20 zijn — je kunt alleen naar een lokaal ernaast.</p>
+            <p class="lead">Op deze verdieping zijn negen lokalen, elk met een getal. Kies een route langs vier lokalen die samen 20 zijn. Je mag steeds alleen naar een lokaal ernaast.</p>
             <p class="pmsg" id="pmsg"></p>
           </div>
           <div class="pwin" id="pwin">
-            <p style="font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.3;letter-spacing:-.028em;color:var(--on-ink)">Er is meer dan één goede route. Dat is precies het punt.</p>
-            <p class="lead" style="font-size:1rem">In het echt doen vier leerlingen dit samen, in een lokaal, met een klok die loopt.</p>
-            <div class="acts"><button class="btn btn-chalk" data-go="projectdag">Zo werkt een hele dag<i class="ar"></i></button></div>
+            <p style="font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.3;letter-spacing:-.028em;color:var(--on-ink)">Goed zo, dat is 20! Er zijn nog meer routes die kloppen.</p>
+            <p class="lead" style="font-size:1rem">Op een projectdag lossen leerlingen dit soort puzzels samen op, binnen de tijd.</p>
+            <div class="acts"><button class="btn btn-chalk" data-go="projectdag">Meer over de projectdag<i class="ar"></i></button></div>
           </div>
         </div>
       </div>
@@ -896,12 +908,12 @@ textarea.fld{resize:vertical;min-height:96px}
       <circle cx="340" cy="40" r="10"/>
     </svg>
     <div class="wrap stack g32" style="position:relative;z-index:2">
-      <h2>Klaar voor een dag die ze niet vergeten?</h2>
-      <p>Een gesprek van een halfuur. We denken meteen met je mee.</p>
+      <h2>Een projectdag op jullie school?</h2>
+      <p>Stuur ons een bericht. In een gesprek van een halfuur bespreken we wat jullie willen en wat er kan.</p>
       <div class="acts">
         <button class="btn btn-chalk" data-go="contact">Plan een projectdag<i class="ar"></i></button>
       </div>
-      <p class="ctafine">Liever eerst zelf iets proberen? De losse minispellen zijn gratis — <button class="inlink" data-go="contact">maak een account</button> en je staat er morgen mee voor de klas.</p>
+      <p class="ctafine">Wil je eerst zelf iets proberen? Een aantal minispellen is gratis. <button class="inlink" data-go="contact">Maak een account</button> en gebruik ze in je eigen les.</p>
     </div>
   </section>
 </div>
@@ -912,8 +924,8 @@ textarea.fld{resize:vertical;min-height:96px}
     <div class="hero-grid">
       <div class="stack g32">
         <div class="eyebrow">Projectdag</div>
-        <h1>Een mega­spel voor<span class="l2">de hele jaarlaag.</span></h1>
-        <p class="lead">Te spelen met 50 tot 200+ leerlingen. Teams volgen een route langs verschillende lokalen waar minispellen plaatsvinden. Eén dagdeel, op jullie eigen school.</p>
+        <h1>Eén groot spel met de hele jaarlaag</h1>
+        <p class="lead">Voor 50 tot meer dan 200 leerlingen. De teams lopen een route langs verschillende lokalen en spelen in elk lokaal een minispel. Het duurt één dagdeel en het is gewoon bij jullie op school.</p>
         <div class="acts">
           <button class="btn btn-pri" data-go="contact">Plan een intake<i class="ar"></i></button>
           <button class="btn btn-out" data-go="spellen">Bekijk de spellen<i class="ar"></i></button>
@@ -921,7 +933,7 @@ textarea.fld{resize:vertical;min-height:96px}
       </div>
       <figure class="hero-fig" style="margin:0">
         <img src="img/finale.jpg" alt="Een groep leerlingen viert uitbundig met gekleurde opdrachtkaarten in de lucht">
-        <figcaption class="cap">Finale · de puntentelling</figcaption>
+        <figcaption class="cap">De finale</figcaption>
       </figure>
     </div>
   </section>
@@ -929,20 +941,20 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band">
     <div class="wrap stack g40">
       <div class="headrow">
-        <h2 style="font-size:var(--f-h2)">Geschikt als projectweek, als start van een periode, of gewoon als onderbreking.</h2>
+        <h2 style="font-size:var(--f-h2)">Scholen doen dit in een projectweek, aan het begin van een periode, of als afwisseling tussen de gewone lessen door</h2>
       </div>
       <div class="figs">
         <figure>
           <img loading="lazy" src="img/vloer.jpg" alt="Leerlingen leggen kaarten in een route op de vloer">
-          <figcaption>Teams werken de route af</figcaption>
+          <figcaption>Een team aan het werk</figcaption>
         </figure>
         <figure>
           <img loading="lazy" src="img/schrijven.jpg" alt="Een leerling vult een rasteropdracht in">
-          <figcaption>Elk lokaal een ander spel</figcaption>
+          <figcaption>Een opdracht in een van de lokalen</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/juichen.jpg" alt="Leerlingen juichen bij de prijsuitreiking">
-          <figcaption>En dan de prijsuitreiking</figcaption>
+          <img loading="lazy" src="img/juichen.jpg" alt="Een begeleider houdt een opdracht omhoog voor een groep leerlingen">
+          <figcaption>Uitleg bij een opdracht</figcaption>
         </figure>
       </div>
     </div>
@@ -954,8 +966,8 @@ textarea.fld{resize:vertical;min-height:96px}
       <div class="shead">
         <div class="eyebrow">De minispellen</div>
         <div class="stack g16">
-          <h2>Zes lokalen, zes manieren van denken.</h2>
-          <p class="lead">Je stelt de dag zelf samen. Elk minispel spreekt een andere leerstijl aan — zodat élke leerling ergens in de dag degene is die het doorheeft.</p>
+          <h2>Wat leerlingen in de lokalen doen</h2>
+          <p class="lead">Jullie kiezen zelf welke minispellen er in de dag zitten. We raden aan om te variëren, want de ene leerling is goed in puzzelen en de andere in uitleggen of bouwen.</p>
         </div>
       </div>
       <div class="rooms">
@@ -970,17 +982,17 @@ textarea.fld{resize:vertical;min-height:96px}
       <div class="shead">
         <div class="eyebrow">Praktische informatie</div>
         <div class="stack g16">
-          <h2>Wat je moet weten.</h2>
+          <h2>Aantallen, duur en ruimte</h2>
         </div>
       </div>
       <table class="spec">
         <tbody>
-          <tr><th>Aantal leerlingen</th><td>Tot 120 per uitvoering. Bij grotere groepen draaien we de projectdag vaker — 270 leerlingen op één dag is de grootste tot nu toe.</td></tr>
-          <tr><th>Doelgroep</th><td>Alle niveaus van het voortgezet onderwijs, klas 1 t/m 4. Ook mogelijk in aangepaste vorm voor speciaal onderwijs.</td></tr>
-          <tr><th>Duur</th><td>Eén dagdeel: gezamenlijke start, vier tot zes spelrondes, finale en prijsuitreiking.</td></tr>
-          <tr><th>Locatie</th><td>Op school. Je hebt meerdere lokalen nodig plus één centrale ruimte — aula of gymzaal.</td></tr>
-          <tr><th>Begeleiding</th><td>Door jullie eigen docenten, door begeleiders van WiskundeWinkel, of een combinatie. Docenten krijgen vooraf instructie en op de dag zelf een draaiboek.</td></tr>
-          <tr><th>Voorbereiding</th><td>Wij leveren het draaiboek, de materialen en de instructie vooraf. Jullie leveren het rooster, de lokalen en de docenten.</td></tr>
+          <tr><th>Aantal leerlingen</th><td>Tot 120 per uitvoering. Zijn het er meer, dan doen we de projectdag meerdere keren. Onze grootste dag was met 270 leerlingen.</td></tr>
+          <tr><th>Doelgroep</th><td>Alle niveaus van het voortgezet onderwijs, klas 1 t/m 4. Voor speciaal onderwijs passen we de dag aan.</td></tr>
+          <tr><th>Duur</th><td>Eén dagdeel, inclusief start en prijsuitreiking. Er zijn vier tot zes spelrondes.</td></tr>
+          <tr><th>Locatie</th><td>Bij jullie op school. Je hebt een paar lokalen nodig en een grote ruimte, zoals de aula of gymzaal.</td></tr>
+          <tr><th>Begeleiding</th><td>Jullie docenten, onze begeleiders, of allebei. Docenten krijgen vooraf uitleg en op de dag zelf een draaiboek.</td></tr>
+          <tr><th>Voorbereiding</th><td>Wij zorgen voor het draaiboek, de materialen en de uitleg. Jullie regelen het rooster, de lokalen en de docenten.</td></tr>
         </tbody>
       </table>
     </div>
@@ -991,10 +1003,10 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band chalk-2">
     <div class="wrap stack g56">
       <div class="shead">
-        <div class="eyebrow">Wat het kost</div>
+        <div></div>
         <div class="stack g16">
-          <h2>Drie haltes. Je hoeft niet bij de laatste te beginnen.</h2>
-          <p class="lead">Alles staat open. In de intake rekenen we samen door wat bij jullie past.</p>
+          <h2>Prijzen</h2>
+          <p class="lead">Je kunt gratis beginnen met losse spellen, zelf een projectdag draaien, of ons de hele dag laten doen.</p>
         </div>
       </div>
       <div class="ladder" data-ladder>
@@ -1006,12 +1018,12 @@ textarea.fld{resize:vertical;min-height:96px}
               <div class="medal" aria-hidden="true"><i></i></div>
               <div class="who">Voor één docent</div>
               <h3>Start</h3>
-              <div class="price">Gratis<small>losse minispellen · geen creditcard</small></div>
+              <div class="price">Gratis<small>losse minispellen voor in je les</small></div>
               <ul class="ticks">
                 <li>Een aantal complete minispellen voor je eigen klas</li>
                 <li>Alle pdf's, slides en werkbladen</li>
-                <li>Instructies van begin tot eind — klaar voor morgen</li>
-                <li>Eén lesuur, geen voorbereiding van een week</li>
+                <li>Uitleg per spel, stap voor stap</li>
+                <li>Een spel past in één lesuur</li>
               </ul>
               <button class="btn btn-pri" data-go="contact">Maak een gratis account<i class="ar"></i></button>
             </div>
@@ -1022,13 +1034,13 @@ textarea.fld{resize:vertical;min-height:96px}
               <div class="medal" aria-hidden="true"><i></i><i></i></div>
               <div class="who">Voor een sectie of jaarlaag</div>
               <h3>Pro</h3>
-              <div class="price">€500<small>per maand · het complete portaal, jullie draaien de dag</small></div>
+              <div class="price">€500<small>per maand, jullie organiseren de dag zelf met ons portaal</small></div>
               <ul class="ticks">
-                <li>Alle stappen, draaiboeken en instructies voor een hele projectdag</li>
+                <li>Draaiboeken en uitleg voor een hele projectdag</li>
                 <li>Uitleg om de materialen zelf te maken</li>
                 <li>Online begeleiding van WiskundeWinkel</li>
-                <li>Materialen laten aanleveren — vanaf €400</li>
-                <li>Optioneel een coördinator op de dag zelf — €500 per dagdeel</li>
+                <li>Materialen door ons laten leveren kan vanaf €400</li>
+                <li>Een coördinator op de dag zelf kost €500 per dagdeel</li>
               </ul>
               <button class="btn btn-out" data-go="contact">Bekijk het portaal<i class="ar"></i></button>
             </div>
@@ -1039,12 +1051,12 @@ textarea.fld{resize:vertical;min-height:96px}
               <div class="medal" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="who">Voor een hele jaarlaag</div>
               <h3>Compleet</h3>
-              <div class="price">vanaf €3.000<small>een hele projectdag, van begin tot eind door ons gedraaid</small></div>
+              <div class="price">vanaf €3.000<small>wij organiseren en begeleiden de hele projectdag</small></div>
               <ul class="ticks">
-                <li>Wij bouwen de dag om jullie jaarlaag, rooster en lokalen heen</li>
+                <li>We maken een programma dat past bij jullie rooster en lokalen</li>
                 <li>Begeleiders van WiskundeWinkel op locatie</li>
-                <li>Materialen kant-en-klaar aangeleverd</li>
-                <li>Jullie docenten kijken mee en nemen het volgend jaar over</li>
+                <li>We nemen alle materialen mee</li>
+                <li>Jullie docenten kijken mee, zodat ze het later zelf kunnen</li>
                 <li>Ook voor projectweken, studiedagen en speciaal onderwijs</li>
               </ul>
               <button class="btn btn-chalk" data-go="contact">Vraag een offerte aan<i class="ar"></i></button>
@@ -1052,29 +1064,29 @@ textarea.fld{resize:vertical;min-height:96px}
           </div>
         </div>
       </div>
-      <div class="note">Projectweken worden meestal een jaar vooruit gepland. Even sparren kan altijd — ook als het pas volgend schooljaar speelt.</div>
+      <div class="note">De meeste scholen plannen hun projectweek een jaar vooruit. Je kunt ons dus ook nu al mailen over volgend schooljaar.</div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap stack g56">
       <div class="shead">
-        <div class="eyebrow">Veelgestelde vragen</div>
-        <h2>Wat scholen ons vragen.</h2>
+        <div></div>
+        <h2>Veelgestelde vragen</h2>
       </div>
       <div class="faq">
         <details open><summary>Verzorgen jullie ook de begeleiding van de dag?</summary>
-          <div class="ans">Zeker. Afhankelijk van jullie wensen verzorgen wij de begeleiding deels of geheel. Het doel is dat jullie het daarna zelf kunnen.</div></details>
+          <div class="ans">Ja, helemaal of voor een deel. We helpen jullie docenten ook om het een volgende keer zelf te doen.</div></details>
         <details><summary>Wat kost een projectdag?</summary>
-          <div class="ans">Alle tarieven staan hierboven. Wat erbij komt hangt af van de groepsgrootte en of wij de dag draaien — dat rekenen we in de intake gewoon samen door.</div></details>
+          <div class="ans">De prijzen staan hierboven. Het precieze bedrag hangt af van het aantal leerlingen en van wat wij doen en wat jullie zelf doen.</div></details>
         <details><summary>Voor welke niveaus zijn de wiskundedagen?</summary>
-          <div class="ans">MATHLAND is er voor klas 1 t/m 4 van de middelbare school, van vmbo b/k/t tot gymnasium. We hebben met alle niveaus gewerkt, en met speciaal onderwijs in aangepaste vorm.</div></details>
+          <div class="ans">MATHLAND is er voor klas 1 t/m 4 van de middelbare school, van vmbo b/k/t tot gymnasium. Voor speciaal onderwijs maken we een aangepaste versie.</div></details>
         <details><summary>Onze leerlingen houden niet echt van wiskunde. Gaan ze dit leuk vinden?</summary>
-          <div class="ans">Dat is precies de groep waarvoor we het maken. We gebruiken werkvormen als theater, groepsgesprekken, problem solving, simulatie en werken met de handen — en ja, dat vinden leerlingen leuk.</div></details>
+          <div class="ans">Meestal wel. Ze zitten niet de hele dag sommen te maken: er zit theater in, ze overleggen, lossen puzzels op en werken met hun handen.</div></details>
         <details><summary>Gaat het alleen maar over wiskunde?</summary>
-          <div class="ans">Nee. We kaarten sociale, wetenschappelijke en culturele thema's aan. Het doel is juist laten zien dat alle vakken met elkaar verbonden zijn.</div></details>
+          <div class="ans">Nee, er komen ook sociale, wetenschappelijke en culturele thema's in voor. Zo zien leerlingen waar wiskunde in andere vakken terugkomt.</div></details>
         <details><summary>Hoeveel docenten hebben we nodig?</summary>
-          <div class="ans">Eén begeleider per lokaal. Dat mogen jullie eigen docenten zijn — ook docenten van andere vakken. Zij krijgen vooraf instructie en hoeven zelf geen wiskundeknobbel te hebben.</div></details>
+          <div class="ans">Eén per lokaal. Dat kunnen ook docenten van andere vakken zijn. Ze krijgen vooraf uitleg en hoeven niet goed te zijn in wiskunde.</div></details>
       </div>
     </div>
   </section>
@@ -1087,8 +1099,8 @@ textarea.fld{resize:vertical;min-height:96px}
       <circle cx="340" cy="40" r="10"/>
     </svg>
     <div class="wrap stack g32" style="position:relative;z-index:2">
-      <h2>Past dit bij jullie jaarlaag?</h2>
-      <p>We kijken naar het rooster, de lokalen en de groep, en maken er een dag omheen die past.</p>
+      <h2>Benieuwd of het bij jullie kan?</h2>
+      <p>Vertel ons om hoeveel leerlingen het gaat en wanneer je het wilt doen, dan kijken we samen naar de mogelijkheden.</p>
       <div class="acts">
         <button class="btn btn-chalk" data-go="contact">Plan een intake<i class="ar"></i></button>
       </div>
@@ -1101,13 +1113,13 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="hero wrap">
     <div class="hero-grid">
       <div class="stack g32">
-        <div class="eyebrow">Onze spellen</div>
-        <h1>Elk spel is een<span class="l2">andere wereld.</span></h1>
-        <p class="lead">De structuur is steeds hetzelfde: teams, lokalen, een route, een finale. Wat verandert is het verhaal eromheen — en dat verandert alles voor een leerling die denkt dat wiskunde niets voor hem is.</p>
+        
+        <h1>Onze spellen</h1>
+        <p class="lead">Elk spel werkt ongeveer hetzelfde: teams gaan langs de lokalen en verzamelen punten. Het thema verschilt wel. Bij het ene spel bouw je een kolonie op Mars, bij het andere draait het om snelheid.</p>
       </div>
       <figure class="hero-fig" style="margin:0">
         <img src="img/theater.jpg" alt="Twee begeleiders in kostuum spelen een scène tijdens een projectdag">
-        <figcaption class="cap">Werkvorm: theater</figcaption>
+        <figcaption class="cap">Theater tijdens een projectdag</figcaption>
       </figure>
     </div>
   </section>
@@ -1119,8 +1131,8 @@ textarea.fld{resize:vertical;min-height:96px}
       <div class="split">
         <div class="stack g24">
           <div class="eyebrow">Samenwerking</div>
-          <h2>Vakoverstijgend rekenen, gemaakt voor Numo.</h2>
-          <p class="lead">Voor Numo bouwden we een complete spellendag als aanvulling op hun online module Vakoverstijgend rekenen. Hetzelfde principe: wat online abstract blijft, wordt in een lokaal met je klasgenoten iets dat je meemaakt.</p>
+          <h2>Een spellendag voor Numo</h2>
+          <p class="lead">Voor Numo maakten we een spellendag bij hun online module Vakoverstijgend rekenen. Wat leerlingen online oefenen, doen ze op die dag samen in de klas.</p>
           <div class="acts"><a class="btn btn-out" href="https://www.numo.nl" target="_blank" rel="noopener noreferrer">Bekijk Numo<i class="ar"></i></a></div>
         </div>
         <img loading="lazy" src="img/materialen.jpg" alt="Handen pakken materialen uit bakjes tijdens een rekenopdracht">
@@ -1130,8 +1142,8 @@ textarea.fld{resize:vertical;min-height:96px}
 
   <section class="cta band">
     <div class="wrap stack g32" style="position:relative;z-index:2">
-      <h2>Weet je nog niet welk spel past?</h2>
-      <p>Vertel ons wie de groep is en wat je ermee wilt. Dan kiezen wij het spel dat past.</p>
+      <h2>Weet je nog niet welk spel je wilt?</h2>
+      <p>Vertel ons iets over de groep, dan geven we advies.</p>
       <div class="acts"><button class="btn btn-chalk" data-go="contact">Plan een intake<i class="ar"></i></button></div>
     </div>
   </section>
@@ -1143,13 +1155,13 @@ textarea.fld{resize:vertical;min-height:96px}
     <div class="hero-grid">
       <div class="stack g32">
         <div class="eyebrow">Voor docenten</div>
-        <h1>Eerst de docent.<span class="l2">Dan de klas.</span></h1>
-        <p class="lead">Een projectdag duurt één dagdeel. Een docent die het zelf kan ontwerpen, verandert er honderd. Daarom draaien we ook studiedagen, workshops en trainingen — voor secties, voor teams, en voor docenten van álle vakken.</p>
+        <h1>Studiedagen en trainingen voor docenten</h1>
+        <p class="lead">We geven ook studiedagen, workshops en trainingen aan docenten. Je leert er hoe je zelf spellen maakt en gebruikt in je les. Je hoeft geen wiskunde te geven om mee te doen.</p>
         <div class="acts"><button class="btn btn-pri" data-go="contact">Vraag het aanbod op<i class="ar"></i></button></div>
       </div>
       <figure class="hero-fig" style="margin:0">
         <img src="img/workshop.jpg" alt="Docenten werken samen aan een opdracht tijdens een workshop">
-        <figcaption class="cap">Workshop gamification · docententeam</figcaption>
+        <figcaption class="cap">Workshop met een docententeam</figcaption>
       </figure>
     </div>
   </section>
@@ -1157,17 +1169,17 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band ink">
     <div class="wrap stack g56">
       <div class="shead">
-        <div class="eyebrow">Het aanbod</div>
+        <div></div>
         <div class="stack g16">
-          <h2>Drie vormen, oplopend in diepte.</h2>
-          <p class="lead">Van één inspirerend dagdeel tot een sectie die het daarna zelf doet.</p>
+          <h2>Wat we doen</h2>
+          <p class="lead">Van een losse workshop tot een reeks trainingen voor de hele sectie.</p>
         </div>
       </div>
       <div class="next">
         <div class="nx">
           <div class="k">Halve of hele dag</div>
           <h3>Studiedag</h3>
-          <p>Een escaperoom of spellendag voor het hele docententeam. Voor het Dongemond College draaiden we er één voor 150 docenten.</p>
+          <p>Een escaperoom of spellendag voor het hele docententeam. Bij het Dongemond College deden we dit met 150 docenten.</p>
         </div>
         <div class="nx">
           <div class="k">Dagdeel</div>
@@ -1177,7 +1189,7 @@ textarea.fld{resize:vertical;min-height:96px}
         <div class="nx">
           <div class="k">Meerdere sessies</div>
           <h3>Training</h3>
-          <p>Voor secties die projectdagen zelf willen gaan draaien, met begeleiding die per keer afneemt.</p>
+          <p>Voor secties die zelf projectdagen willen organiseren. We begeleiden jullie elke keer iets minder.</p>
         </div>
       </div>
     </div>
@@ -1188,9 +1200,9 @@ textarea.fld{resize:vertical;min-height:96px}
       <div class="split">
         <img loading="lazy" src="img/studiedag.jpg" alt="Docenten in groepjes aan tafels tijdens een studiedag">
         <div class="stack g24">
-          <div class="eyebrow">Waarom een studiedag</div>
-          <h2>Het overtuigt pas echt als je het zelf hebt gespeeld.</h2>
-          <p class="lead">Een uitleg over gamification overtuigt niemand. Een dagdeel zelf in een spel zitten wel — daarna weet een team precies wat het is.</p>
+          
+          <h2>Zelf een spel spelen met je collega's</h2>
+          <p class="lead">Op een studiedag spelen docenten zelf een spel. Dan merk je hoe het voor leerlingen is, en kun je beter bedenken of het iets is voor je eigen lessen.</p>
         </div>
       </div>
     </div>
@@ -1198,8 +1210,8 @@ textarea.fld{resize:vertical;min-height:96px}
 
   <section class="cta band">
     <div class="wrap stack g32" style="position:relative;z-index:2">
-      <h2>Een studiedag die niet aanvoelt als een studiedag.</h2>
-      <p>Vertel ons met hoeveel docenten jullie zijn en wat er dit jaar speelt. Dan maken wij er iets van.</p>
+      <h2>Een studiedag plannen?</h2>
+      <p>Laat weten met hoeveel docenten jullie zijn en waar jullie het over willen hebben. Dan doen we een voorstel.</p>
       <div class="acts"><button class="btn btn-chalk" data-go="contact">Neem contact op<i class="ar"></i></button></div>
     </div>
   </section>
@@ -1210,24 +1222,24 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="hero wrap">
     <div class="hero-grid">
       <div class="stack g32">
-        <div class="eyebrow">Over ons · sinds 2020</div>
-        <h1>Jessie wilde méér<span class="l2">met wiskunde.</span></h1>
-        <p class="lead">In 2020 richtte Jessie Goldman WiskundeWinkel op. Ze wist dat ze meer wilde met wiskunde en met groepen mensen dan een lokaal met dertig stoelen toelaat.</p>
+        
+        <h1>Over WiskundeWinkel</h1>
+        <p class="lead">Jessie Goldman begon WiskundeWinkel in 2020, omdat ze meer wilde doen met wiskunde en met groepen mensen.</p>
       </div>
       <figure class="hero-fig" style="margin:0">
         <img src="img/jessie.jpg" alt="Jessie Goldman geeft uitleg bij opdrachtkaarten aan de muur">
-        <figcaption class="cap">Jessie Goldman · oprichter</figcaption>
+        <figcaption class="cap">Jessie Goldman, oprichter</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="band">
     <div class="narrow stack g40">
-      <p class="manifesto">Het gaat er niet om dat je wiskunde gaat <span class="struck" data-struck>studeren</span>. Het gaat erom dat je een wiskundig probleem <span class="circled" data-circle>aangaat<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M21,45 C21,20 87,9 151,10 C223,11 281,22 280,45 C279,68 213,79 145,78 C73,77 19,66 20,42 C21,26 53,15 103,11"/></svg></span>. Face first.</p>
+      <p class="manifesto">Iedereen kan wiskundig en logisch leren nadenken.</p>
       <hr class="rule">
       <div class="stack g20" style="max-width:62ch">
-        <p class="lead">Bij WiskundeWinkel weten we: iedereen kan wiskundig en logisch nadenken. In het dagelijks leven zijn we daar continu mee bezig, of je er nu goed in bent of niet.</p>
-        <p class="lead">Het doel van school is om leerlingen voor te bereiden op de rest van hun leven. Maar in plaats daarvan houden leerlingen er vaak een angst aan over — soms zelfs een trauma. Door de jaren heen hebben we met allerlei groepen gewerkt: jong en jonger, oud en ouder, wiskundig sterk en juist helemaal niet.</p>
+        <p class="lead">Je doet het elke dag, ook als je denkt dat je er niet goed in bent. Bij ons hoef je wiskunde niet te studeren. Je gaat gewoon met een probleem aan de slag.</p>
+        <p class="lead">Veel leerlingen worden op school bang voor rekenen en wiskunde, en sommigen houden er zelfs een trauma aan over. Dat vinden we zonde. We werken met jonge en oudere mensen, en met groepen die sterk zijn in wiskunde en groepen die er veel moeite mee hebben.</p>
       </div>
     </div>
   </section>
@@ -1235,13 +1247,13 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band ink">
     <div class="wrap stack g56">
       <div class="shead">
-        <div class="eyebrow">Onze specialiteiten</div>
-        <h2>Drie dingen die we heel goed kunnen.</h2>
+        <div></div>
+        <h2>Wat we doen</h2>
       </div>
       <div class="figs">
         <figure>
           <img loading="lazy" src="img/samenwerken.jpg" alt="Leerlingen buigen zich samen over opdrachtkaarten op een tafel">
-          <figcaption>Enorme projectdagen op middelbare scholen</figcaption>
+          <figcaption>Projectdagen op middelbare scholen</figcaption>
         </figure>
         <figure>
           <img loading="lazy" src="img/workshop.jpg" alt="Docenten in overleg tijdens een workshop">
@@ -1257,8 +1269,8 @@ textarea.fld{resize:vertical;min-height:96px}
 
   <section class="cta band">
     <div class="wrap stack g32" style="position:relative;z-index:2">
-      <h2>Betrokken raken?</h2>
-      <p>Als deelnemende school, als toekomstige begeleider, of via een samenwerking. We horen graag van je.</p>
+      <h2>Meedoen of samenwerken?</h2>
+      <p>Wil je ons op je school, wil je begeleider worden of heb je een ander idee? Stuur ons een bericht.</p>
       <div class="acts"><button class="btn btn-chalk" data-go="contact">Neem contact op<i class="ar"></i></button></div>
     </div>
   </section>
@@ -1269,13 +1281,13 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="hero wrap">
     <div class="hero-grid">
       <div class="stack g32">
-        <div class="eyebrow">Kennismaken</div>
-        <h1>Geen verkoop­gesprek.<span class="l2">Gewoon even kijken.</span></h1>
-        <p class="lead">We kijken naar jullie jaarlaag, jullie rooster en jullie lokalen, en maken een dag die daarop past. Wij regelen de rest.</p>
+        
+        <h1>Neem contact op</h1>
+        <p class="lead">Heb je een vraag of wil je een projectdag plannen? Vul het formulier in of stuur een mail.</p>
         <ul class="ticks" style="gap:12px">
-          <li>Antwoord van Jessie zelf</li>
-          <li>Een gesprek van een halfuur, digitaal of op school</li>
-          <li>Ook als het pas volgend schooljaar speelt</li>
+          <li>Je krijgt antwoord van Jessie</li>
+          <li>Kennismaken duurt een halfuur, online of bij jullie op school</li>
+          <li>Het mag ook over volgend schooljaar gaan</li>
         </ul>
         <div class="acts">
           <a class="btn btn-out" href="mailto:info@wiskundewinkel.nl">info@wiskundewinkel.nl<i class="ar"></i></a>
@@ -1283,7 +1295,7 @@ textarea.fld{resize:vertical;min-height:96px}
       </div>
       <div style="background:var(--white);border:1px solid var(--rule-chalk);padding:clamp(24px,3vw,38px)">
         <form class="stack g20" id="intakeform" novalidate>
-          <div class="eyebrow">Plan een intake</div>
+          <h2 style="font-size:1.4rem">Stuur een bericht</h2>
           <div class="stack g8">
             <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-naam">Naam</label>
             <input class="fld" id="f-naam" type="text" autocomplete="name" placeholder="Voor- en achternaam">
@@ -1297,7 +1309,7 @@ textarea.fld{resize:vertical;min-height:96px}
             <input class="fld" id="f-mail" type="email" autocomplete="email" placeholder="jouw@school.nl">
           </div>
           <div class="stack g8">
-            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-vraag">Waar denken jullie aan?</label>
+            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-vraag">Je vraag of plan</label>
             <textarea class="fld" id="f-vraag" rows="4" placeholder="Bijvoorbeeld: 160 leerlingen havo 2, projectweek in maart"></textarea>
           </div>
           <button class="btn btn-pri" type="submit" style="align-self:flex-start">Verstuur<i class="ar"></i></button>
@@ -1311,37 +1323,34 @@ textarea.fld{resize:vertical;min-height:96px}
   <section class="band ink">
     <div class="wrap stack g56">
       <div class="shead">
-        <div class="eyebrow">Beginnen</div>
+        <div></div>
         <div class="stack g16">
-          <h2>Je hoeft nu nog niets te beslissen.</h2>
-          <p class="lead">Kies wat bij je past. Alle drie zijn gratis, en bij alle drie hoor je niets van ons tenzij je daarom vraagt.</p>
+          <h2>Liever eerst rondkijken?</h2>
+          <p class="lead">Dit kun je gratis gebruiken of aanvragen.</p>
         </div>
       </div>
       <div class="next">
         <div class="nx">
-          <div class="k">Zelf uitproberen</div>
           <h3>Gratis account</h3>
-          <p>Een aantal complete minispellen voor je eigen les. Inclusief slides, werkbladen en een draaiboek. Je kunt er morgen mee voor de klas staan.</p>
+          <p>Een aantal minispellen voor in je les, met slides, werkbladen en een draaiboek.</p>
           <button class="btn btn-chalk" data-go="contact">Account aanmaken<i class="ar"></i></button>
-          <span class="fine">Geen creditcard · geen verkoopgesprek</span>
+          
         </div>
         <div class="nx">
-          <div class="k">Op de hoogte</div>
-          <h3>Elke maand één spel</h3>
-          <p>Eén minispel per maand in je inbox, klaar om te spelen. Geen nieuwsbrief over onszelf — gewoon een spel.</p>
+          <h3>Elke maand een spel</h3>
+          <p>We mailen je elke maand een minispel dat je in de les kunt gebruiken.</p>
           <form class="mailform" id="mailform" novalidate>
             <label for="mailin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">E-mailadres</label>
             <input id="mailin" type="email" placeholder="jouw@school.nl" autocomplete="email">
-            <button type="submit">Stuur maar</button>
+            <button type="submit">Aanmelden</button>
           </form>
-          <span class="fine" id="mailfine">Eén mail per maand · uitschrijven met één klik</span>
+          <span class="fine" id="mailfine">Afmelden kan altijd.</span>
         </div>
         <div class="nx">
-          <div class="k">Alles op papier</div>
-          <h3>Eén A4 met alles erop</h3>
-          <p>Programma, kosten en aantallen op één pagina. Handig om te bewaren of door te sturen.</p>
+          <h3>Informatie op één A4</h3>
+          <p>Het programma, de kosten en de aantallen op één pagina, handig om door te sturen naar collega's.</p>
           <button class="btn btn-out" data-go="contact">Stuur me de pdf<i class="ar"></i></button>
-          <span class="fine">Eén A4 · geen inschrijving nodig</span>
+          
         </div>
       </div>
     </div>
@@ -1633,7 +1642,7 @@ textarea.fld{resize:vertical;min-height:96px}
           <svg class="mark" viewBox="26 44 432 330" style="width:38px;height:29px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg>
           <span style="font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.035em">WiskundeWinkel</span>
         </div>
-        <p style="color:var(--on-ink-dim);font-size:.93rem;max-width:34ch">Projectdagen, studiedagen en trainingen die laten zien dat wiskunde iets is dat je meemaakt.</p>
+        <p style="color:var(--on-ink-dim);font-size:.93rem;max-width:34ch">Projectdagen, studiedagen en trainingen over wiskunde, voor middelbare scholen.</p>
         <a href="mailto:info@wiskundewinkel.nl" style="color:var(--tangerine);text-decoration:none;font-size:.93rem">info@wiskundewinkel.nl</a>
       </div>
       <div><h4>Aanbod</h4><ul>
@@ -1645,20 +1654,18 @@ textarea.fld{resize:vertical;min-height:96px}
       <div><h4>Beginnen</h4><ul>
         <li><button data-go="contact">Gratis account</button></li>
         <li><button data-go="contact">Maandelijks minispel</button></li>
-        <li><button data-go="contact">Alles op één A4</button></li>
+        <li><button data-go="contact">Informatie op één A4</button></li>
         <li><button data-go="contact">Plan een intake</button></li>
       </ul></div>
       <div><h4>Over</h4><ul>
         <li><button data-go="over">Over ons</button></li>
-        <li><button data-go="system">Designsysteem</button></li>
-        <li><button data-go="logolab">Het logo</button></li>
         <li><a href="mailto:info@wiskundewinkel.nl">Contact</a></li>
       </ul></div>
     </div>
   </div>
   <div class="wrap"><div class="ftr-btm">
-    <span>WiskundeWinkel · opgericht 2020 · Nederland</span>
-    <span>Ontwerpconcept — niet de live site</span>
+    <span>WiskundeWinkel</span>
+    <span>Dit is een ontwerp, niet de echte website</span>
   </div></div>
 </footer>
 
@@ -1672,43 +1679,43 @@ textarea.fld{resize:vertical;min-height:96px}
   var ROOMS = [
     { t:"Samenwerken", img:"samenwerken",
       alt:"Leerlingen buigen zich samen over opdrachtkaarten op een tafel",
-      d:"Niemand heeft in z'n eentje genoeg informatie om eruit te komen. Praten is dus niet iets wat de docent vraagt, maar iets wat het spel afdwingt.",
-      tags:["Samenwerken"] },
+      d:"Elke leerling krijgt een deel van de informatie. Ze moeten dus met elkaar praten om de opdracht op te lossen.",
+      tags:[] },
     { t:"Logisch redeneren", img:"redeneren",
       alt:"Drie leerlingen tekenen samen een cirkelpatroon op een whiteboard",
-      d:"Een patroon zien, de regel erachter snappen, en dan gokken wat er daarna komt. Hier heeft vaak de leerling het als eerste door die denkt dat hij slecht is in wiskunde.",
-      tags:["Logisch redeneren"] },
+      d:"Leerlingen zoeken de regel achter een patroon en voorspellen hoe het verdergaat.",
+      tags:[] },
     { t:"Bewegen", img:"bewegen",
       alt:"Leerlingen zitten gehurkt op de grond en leggen kaarten in een volgorde",
-      d:"De opdracht ligt op de grond. Je lost hem op door te lopen, te leggen en te sjouwen. Er wordt in dit lokaal vrijwel niet gezeten.",
-      tags:["Bewegen"] },
+      d:"De opdracht ligt op de grond. Leerlingen lopen rond en leggen kaarten in de goede volgorde.",
+      tags:[] },
     { t:"Werken met materialen", img:"meten",
       alt:"Maatbekers met oranje vloeistof op een tafel tijdens een meetopdracht",
-      d:"Meten, schatten en verdelen met spullen die echt omvallen. Inhoud en verhouding worden een stuk minder abstract als je ze vast kunt pakken.",
-      tags:["Werken met materialen"] },
+      d:"Leerlingen meten, schatten en verdelen met echte spullen. Zo oefenen ze met inhoud en verhoudingen.",
+      tags:[] },
     { t:"Uitleggen", img:"theater",
       alt:"Twee begeleiders in kostuum spelen een scène tijdens een projectdag",
-      d:"Eén teamlid ziet de oplossing en mag hem alleen uitleggen, niet laten zien. Dat is meteen de lastigste opdracht van de dag — en de leukste om naar te kijken.",
-      tags:["Uitleggen"] },
+      d:"Eén teamlid ziet de oplossing en moet die aan de rest uitleggen, zonder hem te laten zien. Dat is lastiger dan het klinkt.",
+      tags:[] },
     { t:"Overleggen", img:"overleggen",
       alt:"Leerlingen overleggen bij een opdracht aan de muur onder begeleiding van een docent",
-      d:"Je hebt te weinig tijd voor alle opdrachten, dus je moet kiezen. Welke pak je, welke laat je liggen? De wiskunde zit hier in de keuze, niet in de som.",
-      tags:["Overleggen"] }
+      d:"Er is te weinig tijd voor alle opdrachten. Het team moet samen kiezen welke ze doen en welke ze overslaan.",
+      tags:[] }
   ];
 
   var GAMES = [
-    { n:"MATHLAND", c:"#3B37FF", cls:"a", img:"vloer", short:"De klassieker. Van lokaal naar lokaal.",
-      d:"De klassieker. Leerlingen gaan van lokaal naar lokaal en doen rekenen en wiskunde op allerlei creatieve en energieke manieren. Moge het beste team winnen.",
-      m:"Klas 1–4 · 50–270 leerlingen · alle niveaus" },
-    { n:"Marsmensen", c:"#00C98D", cls:"b", img:"handen", short:"Een kolonie opzetten op Mars.",
-      d:"Een kolonie opzetten op een planeet waar niets vanzelf spreekt. Verhoudingen, schaal en logistiek worden urgent zodra er mensen van afhangen. Twee jaar op rij gespeeld op de OSG Bijlmer.",
-      m:"Havo/vwo 3 · simulatie" },
-    { n:"SHEEDZ", c:"#FF5C9A", cls:"c", img:"bewegen", short:"Sneller en luider dan de rest.",
-      d:"Sneller, luider en competitiever dan de rest. Gedraaid op het Candea College en tijdens een volle projectweek op het Sint Maartenscollege in Maastricht.",
-      m:"Onderbouw · hoog tempo" },
-    { n:"Maatwerk", c:"#FF6A1F", cls:"d", img:"kaarten", short:"Een spel om jullie school heen gebouwd.",
-      d:"Een spel dat we om jullie school heen bouwen — een stad, een thema, een jubileum. Het Montessori Lyceum Pax voert zijn eigen spel elk jaar opnieuw uit. Ook Het Amsterdam Spel begon zo.",
-      m:"Op aanvraag · eigen thema" }
+    { n:"MATHLAND", c:"#3B37FF", cls:"a", img:"vloer", short:"Ons bekendste spel, langs alle lokalen",
+      d:"Ons bekendste spel. Leerlingen gaan in teams van lokaal naar lokaal en doen in elk lokaal een andere reken- of wiskundeopdracht. Het team met de meeste punten wint.",
+      m:"Klas 1 t/m 4, alle niveaus, 50 tot 270 leerlingen" },
+    { n:"Marsmensen", c:"#00C98D", cls:"b", img:"handen", short:"Een kolonie bouwen op Mars",
+      d:"Leerlingen zetten een kolonie op Mars op en rekenen daarbij met verhoudingen, schaal en voorraden. De OSG Bijlmer speelde het twee jaar achter elkaar.",
+      m:"Havo/vwo 3" },
+    { n:"SHEEDZ", c:"#FF5C9A", cls:"c", img:"bewegen", short:"Een snel spel voor de onderbouw",
+      d:"Een snel spel met veel competitie. We speelden het op het Candea College en een hele projectweek lang op het Sint Maartenscollege in Maastricht.",
+      m:"Onderbouw" },
+    { n:"Maatwerk", c:"#FF6A1F", cls:"d", img:"kaarten", short:"Een eigen spel voor jullie school",
+      d:"We maken een spel speciaal voor jullie school, bijvoorbeeld over jullie stad of een jubileum. Het Montessori Lyceum Pax speelt zijn eigen spel elk jaar. Ook Het Amsterdam Spel is zo ontstaan.",
+      m:"Op aanvraag" }
   ];
 
   var SCHOOLS = [
@@ -1748,7 +1755,7 @@ textarea.fld{resize:vertical;min-height:96px}
     if(extra){
       html += '<article class="game" style="--gc:#171A2E;grid-column:1/-1">'+
         '<h3>Iets anders in gedachten?</h3>'+
-        '<p>De meeste spellen begonnen als een vraag van een school die iets wilde wat nog niet bestond. Vertel wat er speelt — een jubileum, een thema, een jaarlaag die vastloopt — dan bouwen we er een dag omheen. Zo zijn de meeste van onze spellen ontstaan.</p>'+
+        '<p>Veel van onze spellen begonnen met een vraag van een school. Heb je een thema of een jubileum waar je iets mee wilt? Laat het weten, dan denken we mee.</p>'+
         '<div class="meta">Vertel het ons</div></article>';
     }
     el.innerHTML = html;
@@ -1854,14 +1861,14 @@ textarea.fld{resize:vertical;min-height:96px}
       }
       tot.textContent = s;
       tot.classList.toggle("ok", ok);
-      meta.textContent = picked.length + " van " + NEED + " lokalen · doel " + TARGET;
+      meta.textContent = picked.length + " van " + NEED + " lokalen, doel " + TARGET;
       if(ok){
         intro.classList.add("hide"); win.classList.add("show");
       } else {
         intro.classList.remove("hide"); win.classList.remove("show");
         if(done) msg.textContent = "Vier lokalen, maar je komt op " + s + ". Klik het laatste lokaal aan om terug te gaan.";
         else if(picked.length) msg.textContent = "Tot nu toe " + s + ". Nog " + (NEED-picked.length) + " lokalen te gaan.";
-        else msg.textContent = "Er zijn meerdere routes die kloppen. Dat is geen toeval.";
+        else msg.textContent = "Er zijn meerdere goede routes.";
       }
     }
 
@@ -1873,7 +1880,7 @@ textarea.fld{resize:vertical;min-height:96px}
       if(picked.some(function(p){ return p.r===cell.r && p.c===cell.c; })) return;
       if(picked.length >= NEED) return;
       if(last && !adjacent(last,cell)){
-        msg.textContent = "Je kunt niet dwars door de muur — alleen naar een lokaal ernaast.";
+        msg.textContent = "Dat lokaal ligt er niet naast. Kies een lokaal dat eraan grenst.";
         return;
       }
       picked.push(cell); draw();
@@ -1893,8 +1900,8 @@ textarea.fld{resize:vertical;min-height:96px}
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){
         fine.textContent = "Vul een geldig e-mailadres in."; return;
       }
-      mf.innerHTML = '<span class="mailok">Genoteerd. Het eerste spel komt volgende maand.</span>';
-      fine.textContent = "Ontwerpconcept — er wordt niets verstuurd of opgeslagen.";
+      mf.innerHTML = '<span class="mailok">Je bent aangemeld.</span>';
+      fine.textContent = "Dit is een ontwerp. Er wordt niets verstuurd of opgeslagen.";
     });
     var inf = $("#intakeform");
     if(inf) inf.addEventListener("submit", function(e){
@@ -1905,9 +1912,9 @@ textarea.fld{resize:vertical;min-height:96px}
         fine.textContent = "Vul een geldig e-mailadres in zodat we kunnen antwoorden."; return;
       }
       inf.innerHTML = '<div class="eyebrow">Verstuurd</div>'+
-        '<h3 style="font-size:1.35rem">Dank je. Je hoort snel van Jessie.</h3>'+
-        '<p style="color:var(--on-chalk-dim)">In de tussentijd kun je alvast een gratis minispel in je eigen les proberen.</p>'+
-        '<span style="font-family:var(--mono);font-size:.68rem;color:var(--on-chalk-faint)">Ontwerpconcept — er wordt niets verstuurd of opgeslagen.</span>';
+        '<h3 style="font-size:1.35rem">Bedankt voor je bericht</h3>'+
+        '<p style="color:var(--on-chalk-dim)">Op de echte website krijgt Jessie nu je bericht.</p>'+
+        '<span style="font-family:var(--mono);font-size:.68rem;color:var(--on-chalk-faint)">Dit is een ontwerp. Er wordt niets verstuurd of opgeslagen.</span>';
     });
   }
 
