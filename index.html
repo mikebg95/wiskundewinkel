@@ -1,0 +1,2030 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>WiskundeWinkel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   WISKUNDEWINKEL — identity & site concept
+   Device: "de route" — a circuit of rooms, drawn as a polyline.
+   Committed single visual world. Every colour painted explicitly.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#171A2E;          /* deep indigo — the notebook */
+  --ink-2:#1E2238;
+  --ink-3:#2B3052;
+  --chalk:#F4F2EA;        /* warm chalk — primary ground */
+  --chalk-2:#EAE7DB;
+  --chalk-3:#DAD5C4;
+  --white:#FDFCF8;
+
+  --ultra:#3B37FF;        /* the one bold accent */
+  --tangerine:#FF6A1F;    /* the marker */
+  --mint:#00C98D;
+  --pink:#FF5C9A;
+
+  --on-chalk:#171A2E;
+  --on-chalk-dim:rgba(23,26,46,.66);
+  --on-chalk-faint:rgba(23,26,46,.42);
+  --on-ink:#F4F2EA;
+  --on-ink-dim:rgba(244,242,234,.64);
+  --on-ink-faint:rgba(244,242,234,.40);
+  --rule-chalk:rgba(23,26,46,.14);
+  --rule-ink:rgba(244,242,234,.15);
+
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --f-mega:clamp(2.7rem,7.6vw,5.9rem);
+  --f-h1:clamp(2.1rem,4.7vw,3.7rem);
+  --f-h2:clamp(1.6rem,3.2vw,2.55rem);
+  --f-h3:clamp(1.1rem,1.7vw,1.4rem);
+  --f-lead:clamp(1.03rem,1.45vw,1.28rem);
+  --f-body:clamp(.96rem,1vw,1.05rem);
+  --f-lbl:.70rem;
+
+  --wrap:1260px;
+  --gut:clamp(20px,4.5vw,64px);
+  --band:clamp(72px,9vw,132px);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--on-chalk);
+  font-family:var(--body);font-size:var(--f-body);line-height:1.64;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.03;
+  letter-spacing:-.03em;text-wrap:balance;margin:0}
+p{margin:0}
+::selection{background:var(--ultra);color:var(--white)}
+:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
+
+/* ── primitives ─────────────────────────────────────────────── */
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.narrow{max-width:860px;margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:var(--band)}
+.stack{display:flex;flex-direction:column}
+.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}
+.g32{gap:32px}.g40{gap:40px}.g56{gap:56px}.g72{gap:clamp(40px,6vw,72px)}
+.ink{background:var(--ink);color:var(--on-ink)}
+.ink-2{background:var(--ink-2);color:var(--on-ink)}
+.chalk-2{background:var(--chalk-2)}
+.lead{font-size:var(--f-lead);line-height:1.52;color:var(--on-chalk-dim);max-width:58ch}
+.ink .lead,.ink-2 .lead{color:var(--on-ink-dim)}
+.sm{font-size:.9rem}
+
+/* ── eyebrow: a route node ──────────────────────────────────── */
+.eyebrow{font-family:var(--mono);font-size:var(--f-lbl);font-weight:500;
+  text-transform:uppercase;letter-spacing:.17em;color:var(--on-chalk-faint);
+  display:flex;align-items:center;gap:11px}
+.eyebrow::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;
+  background:var(--ultra);box-shadow:0 0 0 4px rgba(59,55,255,.14)}
+.ink .eyebrow,.ink-2 .eyebrow{color:var(--on-ink-faint)}
+
+hr.rule{height:1px;background:var(--rule-chalk);border:0;margin:0}
+.ink hr.rule,.ink-2 hr.rule{background:var(--rule-ink)}
+
+/* ── the marker circle (hand-drawn, draws on reveal) ────────── */
+.circled{position:relative;display:inline-block;white-space:nowrap}
+.circled>svg{position:absolute;left:-9%;top:-30%;width:119%;height:168%;
+  overflow:visible;pointer-events:none}
+.circled>svg path{fill:none;stroke:var(--tangerine);stroke-width:3.4;
+  stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640}
+.circled.drawn>svg path{animation:draw 1.05s cubic-bezier(.65,.02,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.struck{position:relative;white-space:nowrap;color:var(--on-chalk-faint)}
+.struck::after{content:"";position:absolute;left:-3%;right:-3%;top:56%;height:3px;
+  background:var(--tangerine);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s cubic-bezier(.65,.02,.3,1) .35s;border-radius:2px}
+.struck.drawn::after{transform:scaleX(1) rotate(-1.1deg)}
+
+/* ── marginalia ─────────────────────────────────────────────── */
+.note{font-family:var(--mono);font-size:.74rem;line-height:1.5;
+  color:var(--tangerine);display:flex;gap:9px;align-items:flex-start;max-width:30ch}
+.note::before{content:"";width:17px;height:9px;flex:none;margin-top:5px;
+  border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.note.rot{transform:rotate(-1.4deg)}
+
+/* ── buttons ────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:transparent;
+  border:1.5px solid transparent;font-family:var(--body);font-weight:600;
+  font-size:.94rem;letter-spacing:-.005em;text-decoration:none;cursor:pointer;
+  transition:transform .2s cubic-bezier(.2,.75,.3,1),background .2s,color .2s,border-color .2s}
+.btn .ar{width:13px;height:9px;flex:none;background:currentColor;
+  clip-path:polygon(0 38%,62% 38%,62% 0,100% 50%,62% 100%,62% 62%,0 62%);
+  transition:transform .24s cubic-bezier(.2,.75,.3,1)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-pri{background:var(--ultra);color:var(--white)}
+.btn-pri:hover{transform:translateY(-2px);background:#5450ff}
+.btn-out{border-color:var(--rule-chalk);color:var(--on-chalk)}
+.btn-out:hover{border-color:var(--on-chalk);transform:translateY(-2px)}
+.ink .btn-out,.ink-2 .btn-out{border-color:var(--rule-ink);color:var(--on-ink)}
+.ink .btn-out:hover,.ink-2 .btn-out:hover{border-color:var(--on-ink)}
+.btn-solid{background:var(--ink);color:var(--chalk)}
+.btn-solid:hover{transform:translateY(-2px);background:var(--ink-3)}
+.btn-chalk{background:var(--chalk);color:var(--ink)}
+.btn-chalk:hover{transform:translateY(-2px);background:var(--white)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ── header ─────────────────────────────────────────────────── */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
+  background:rgba(244,242,234,.86);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--rule-chalk)}
+.hdr-in{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;
+  border:0;padding:0;flex:none}
+.brand svg{width:36px;height:27px;display:block;overflow:visible;
+  transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
+.brand:hover svg{transform:rotate(-4deg) scale(1.07)}
+.brand .wm{font-family:var(--display);font-weight:600;font-size:1.05rem;
+  letter-spacing:-.035em;color:var(--ink)}
+.nav{display:flex;align-items:center;gap:1px;margin-left:auto}
+.nav button{background:none;border:0;cursor:pointer;padding:9px 13px;
+  font-size:.89rem;font-weight:500;color:var(--on-chalk-dim);position:relative;
+  transition:color .18s}
+.nav button:hover{color:var(--on-chalk)}
+.nav button[aria-current="true"]{color:var(--on-chalk)}
+.nav button[aria-current="true"]::after{content:"";position:absolute;
+  left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;
+  background:var(--ultra)}
+.hdr .btn{padding:10px 17px;font-size:.87rem}
+.burger{display:none;margin-left:auto;background:none;border:1.5px solid var(--rule-chalk);
+  padding:8px 12px;cursor:pointer;line-height:1}
+
+/* ── hero ───────────────────────────────────────────────────── */
+.hero{position:relative;padding-block:clamp(52px,7.5vw,96px) clamp(48px,6vw,84px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:clamp(28px,4.5vw,72px);align-items:start}
+.hero h1{font-size:var(--f-mega);letter-spacing:-.045em;font-weight:700}
+.hero h1 .l2{display:block;padding-left:clamp(0px,4vw,62px)}
+.hero-fig{position:relative;margin-top:clamp(10px,3vw,44px)}
+.hero-fig img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.hero-fig .cap{position:absolute;left:-1px;bottom:-1px;background:var(--ink);
+  color:var(--chalk);font-family:var(--mono);font-size:var(--f-lbl);
+  text-transform:uppercase;letter-spacing:.13em;padding:10px 15px;max-width:90%}
+.hero-foot{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);align-items:flex-end;
+  padding-block:clamp(36px,5vw,64px) 0}
+
+/* route drawn under the hero headline */
+.routeline{width:100%;height:60px;overflow:visible;display:block}
+.routeline path{fill:none;stroke:var(--ultra);stroke-width:2;
+  stroke-dasharray:900;stroke-dashoffset:900;opacity:.9}
+.routeline.drawn path{animation:draw 1.5s cubic-bezier(.6,.02,.25,1) .25s forwards}
+.routeline circle{fill:var(--chalk);stroke:var(--ultra);stroke-width:2;
+  opacity:0}
+.routeline.drawn circle{animation:pop .4s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.routeline .trav{fill:var(--tangerine);stroke:none;opacity:0}
+.routeline.drawn .trav{opacity:1;animation:none}
+
+/* ── stat rail ──────────────────────────────────────────────── */
+.rail{display:grid;grid-template-columns:repeat(4,1fr)}
+.rail .s{padding:30px 0 30px 26px;border-left:1px solid var(--rule-ink)}
+.rail .s:first-child{border-left:0;padding-left:0}
+.rail b{display:block;font-family:var(--display);font-weight:700;
+  font-size:clamp(1.9rem,3.7vw,3.1rem);letter-spacing:-.045em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--on-ink)}
+.rail span{display:block;margin-top:9px;font-family:var(--mono);font-size:var(--f-lbl);
+  text-transform:uppercase;letter-spacing:.13em;color:var(--on-ink-faint)}
+
+/* ── manifesto ──────────────────────────────────────────────── */
+.manifesto{font-family:var(--display);font-weight:500;
+  font-size:clamp(1.55rem,3.7vw,3.05rem);line-height:1.14;letter-spacing:-.035em;
+  text-wrap:balance}
+.manifesto .q{color:var(--on-chalk)}
+
+/* ── section head (asymmetric) ──────────────────────────────── */
+.shead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);
+  gap:clamp(18px,3.5vw,56px);align-items:start}
+.shead h2{font-size:var(--f-h2)}
+
+/* ── steps on a route ───────────────────────────────────────── */
+.stepwrap{position:relative;--sg:clamp(20px,3vw,48px)}
+.steproute{position:absolute;left:7px;top:27px;height:2px;
+  width:calc((2 * (100% - 2 * var(--sg))) / 3 + 2 * var(--sg));
+  background:var(--rule-chalk);z-index:0}
+.steproute i{position:absolute;left:0;top:0;height:100%;width:0;
+  background:var(--ultra);transition:width 1.6s cubic-bezier(.5,.02,.2,1)}
+.stepwrap.drawn .steproute i{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:var(--sg);position:relative;z-index:1}
+.step{display:flex;flex-direction:column;gap:14px}
+.step .node{width:15px;height:15px;border-radius:50%;background:var(--chalk);
+  border:2px solid var(--ultra);margin:20px 0 14px;position:relative}
+.step.now .node{background:var(--ultra);box-shadow:0 0 0 6px rgba(59,55,255,.16)}
+.step .no{font-family:var(--mono);font-size:var(--f-lbl);letter-spacing:.17em;
+  color:var(--on-chalk-faint)}
+.step h3{font-size:var(--f-h3)}
+.step p{color:var(--on-chalk-dim);font-size:.96rem;max-width:34ch}
+.step .t{font-family:var(--mono);font-size:.75rem;color:var(--ultra);margin-top:4px}
+
+/* ── lokalen (interactive) ──────────────────────────────────── */
+.rooms{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);
+  gap:clamp(22px,3.5vw,56px);align-items:start}
+.roomlist{display:flex;flex-direction:column}
+.roomlist button{display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+  background:none;border:0;border-top:1px solid var(--rule-ink);padding:16px 6px;
+  cursor:pointer;color:var(--on-ink-dim);transition:color .2s,padding-left .25s}
+.roomlist button:last-child{border-bottom:1px solid var(--rule-ink)}
+.roomlist button:hover{color:var(--on-ink);padding-left:12px}
+.roomlist button[aria-selected="true"]{color:var(--on-ink);padding-left:12px}
+.roomlist .n{font-family:var(--mono);font-size:.74rem;color:var(--on-ink-faint);
+  width:22px;flex:none}
+.roomlist button[aria-selected="true"] .n{color:var(--tangerine)}
+.roomlist .t{font-weight:500;font-size:1.02rem;font-family:var(--display);
+  letter-spacing:-.02em}
+.roomlist .nd{margin-left:auto;width:8px;height:8px;flex:none;border-radius:50%;
+  background:var(--tangerine);opacity:0;transform:scale(.4);
+  transition:opacity .22s,transform .22s}
+.roomlist button[aria-selected="true"] .nd{opacity:1;transform:scale(1)}
+.roompanel{position:relative;overflow:hidden}
+.roompanel img{width:100%;aspect-ratio:16/9.6;object-fit:cover}
+.roompanel .body{padding-top:22px;display:flex;flex-direction:column;gap:12px}
+.roompanel h3{font-size:var(--f-h3);color:var(--on-ink)}
+.roompanel p{color:var(--on-ink-dim);font-size:.97rem;max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.tag{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.12em;border:1px solid var(--rule-ink);padding:5px 10px;
+  color:var(--on-ink-dim)}
+.fade-sw{animation:fadesw .45s cubic-bezier(.2,.75,.3,1)}
+@keyframes fadesw{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── spellen: staggered, unequal ────────────────────────────── */
+.games{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,26px)}
+.game{position:relative;display:flex;flex-direction:column;gap:15px;
+  padding:26px 24px 24px;background:var(--white);cursor:pointer;
+  border-top:3px solid var(--gc);
+  transition:transform .32s cubic-bezier(.2,.75,.3,1),box-shadow .32s}
+.game:hover{transform:translateY(-6px);box-shadow:-10px 14px 0 -2px var(--chalk-3)}
+.game.a{grid-column:span 7}
+.game.b{grid-column:span 5;margin-top:clamp(0px,3vw,46px)}
+.game.c{grid-column:span 5}
+.game.d{grid-column:span 7;margin-top:clamp(0px,3vw,46px)}
+.game .rt{width:46px;height:20px;overflow:visible}
+.game .rt path{fill:none;stroke:var(--gc);stroke-width:2.4;stroke-linecap:round}
+.game .rt circle{fill:var(--gc)}
+.game h3{font-size:clamp(1.25rem,2.1vw,1.7rem);letter-spacing:-.035em}
+.game p{font-size:.95rem;color:var(--on-chalk-dim);max-width:44ch}
+.game .meta{margin-top:6px;font-family:var(--mono);font-size:var(--f-lbl);
+  text-transform:uppercase;letter-spacing:.13em;color:var(--gc)}
+
+/* ── twee manieren ──────────────────────────────────────────── */
+.ways{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:clamp(18px,2.5vw,32px);align-items:start}
+.way{padding:clamp(26px,3.2vw,44px);display:flex;flex-direction:column;gap:20px}
+.way.hi{background:var(--ink);color:var(--on-ink)}
+.way.hi p{color:var(--on-ink-dim)}
+.way.lo{background:var(--white);border:1px solid var(--rule-chalk);margin-top:clamp(0px,3vw,52px)}
+.way h3{font-size:clamp(1.35rem,2.4vw,2rem)}
+.price{font-family:var(--display);font-weight:700;
+  font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.05em;line-height:1;
+  font-variant-numeric:tabular-nums}
+.price small{display:block;margin-top:8px;font-family:var(--body);font-weight:400;
+  font-size:.9rem;letter-spacing:0;color:var(--on-chalk-dim)}
+.way.hi .price small{color:var(--on-ink-dim)}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+  gap:11px;font-size:.95rem;color:var(--on-chalk-dim)}
+.way.hi .ticks{color:var(--on-ink-dim)}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";width:8px;height:8px;flex:none;margin-top:8px;
+  border-radius:50%;background:var(--ultra)}
+.way.hi .ticks li::before{background:var(--tangerine)}
+.way .btn{align-self:flex-start;margin-top:auto}
+
+/* ── bewijs ─────────────────────────────────────────────────── */
+.proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(28px,5vw,80px);align-items:start}
+.quote{display:flex;flex-direction:column;gap:22px;margin:0}
+.quote blockquote{margin:0;font-family:var(--display);font-weight:500;
+  letter-spacing:-.028em;line-height:1.28;color:var(--on-chalk)}
+.quote.big blockquote{font-size:clamp(1.35rem,2.5vw,2.05rem)}
+.quote.sm{padding-top:clamp(0px,2vw,34px)}
+.quote.sm blockquote{font-size:clamp(1.05rem,1.6vw,1.24rem)}
+.quote .pull{color:var(--ultra)}
+.quote figcaption{font-size:.88rem;color:var(--on-chalk-faint);
+  border-top:1px solid var(--rule-chalk);padding-top:15px}
+.quote figcaption b{display:block;color:var(--on-chalk);font-weight:600;
+  font-family:var(--body);font-size:.95rem}
+
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  border-top:1px solid var(--rule-chalk);border-left:1px solid var(--rule-chalk)}
+.school{padding:18px 20px 20px;display:flex;flex-direction:column;gap:5px;
+  border-right:1px solid var(--rule-chalk);border-bottom:1px solid var(--rule-chalk);
+  min-height:112px;transition:background .25s}
+.school:hover{background:var(--white)}
+.school b{font-weight:600;font-size:.94rem;letter-spacing:-.015em;line-height:1.3}
+.school span{font-family:var(--mono);font-size:.71rem;color:var(--on-chalk-faint);line-height:1.5}
+.school i{font-style:normal;font-family:var(--mono);font-size:.71rem;
+  color:var(--ultra);margin-top:auto;padding-top:8px}
+
+/* ── split w/ image breaking the seam ───────────────────────── */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(24px,4vw,64px);align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.seam{position:relative}
+
+/* ── figure trio ────────────────────────────────────────────── */
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
+.figs figure{margin:0;overflow:hidden;position:relative}
+.figs img{width:100%;aspect-ratio:1/1.12;object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.75,.3,1)}
+.figs figure:nth-child(2){margin-top:clamp(0px,3.5vw,54px)}
+.figs figure:hover img{transform:scale(1.05)}
+.figs figcaption{margin-top:12px;font-family:var(--mono);font-size:var(--f-lbl);
+  text-transform:uppercase;letter-spacing:.13em;color:var(--on-ink-faint)}
+
+/* ── spec table ─────────────────────────────────────────────── */
+.spec{width:100%;border-collapse:collapse;font-size:.97rem}
+.spec tr{border-bottom:1px solid var(--rule-chalk)}
+.spec th{text-align:left;padding:16px 20px 16px 0;vertical-align:top;
+  font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.13em;color:var(--on-chalk-faint);font-weight:400;width:30%}
+.spec td{padding:16px 0;vertical-align:top}
+
+/* ── faq ────────────────────────────────────────────────────── */
+.faq details{border-bottom:1px solid var(--rule-chalk)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;position:relative;
+  font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,1.5vw,1.22rem);
+  letter-spacing:-.025em;transition:color .2s}
+.faq summary:hover{color:var(--ultra)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;
+  width:13px;height:2px;background:var(--on-chalk);transform:translateY(-50%)}
+.faq summary::before{content:"";position:absolute;right:13.5px;top:50%;
+  width:2px;height:13px;background:var(--on-chalk);transform:translateY(-50%);
+  transition:transform .28s cubic-bezier(.2,.75,.3,1)}
+.faq details[open] summary::before{transform:translateY(-50%) scaleY(0)}
+.faq details[open] summary{color:var(--ultra)}
+.faq details[open] summary::after{background:var(--ultra)}
+.faq .ans{padding:0 0 26px;color:var(--on-chalk-dim);max-width:66ch}
+
+/* ── cta ────────────────────────────────────────────────────── */
+.cta{background:var(--ultra);color:var(--white);position:relative;overflow:hidden}
+.cta h2{font-size:clamp(2rem,5.2vw,4rem);letter-spacing:-.045em;max-width:15ch;
+  font-weight:700}
+.cta p{color:rgba(255,255,255,.8);font-size:var(--f-lead);max-width:50ch}
+.cta .bigroute{position:absolute;right:-6%;bottom:-18%;width:min(620px,58%);
+  opacity:.16;pointer-events:none}
+.cta .bigroute path{fill:none;stroke:#fff;stroke-width:2.5}
+.cta .bigroute circle{fill:#fff}
+
+/* ── footer ─────────────────────────────────────────────────── */
+.ftr{background:var(--ink);color:var(--on-ink)}
+.ftr-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(24px,3vw,40px)}
+.ftr h4{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.14em;color:var(--on-ink-faint);font-weight:400;margin-bottom:15px}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ftr a,.ftr button{color:var(--on-ink-dim);text-decoration:none;font-size:.92rem;
+  background:none;border:0;padding:0;cursor:pointer;text-align:left;transition:color .18s}
+.ftr a:hover,.ftr button:hover{color:var(--tangerine)}
+.ftr-btm{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  border-top:1px solid var(--rule-ink);margin-top:clamp(40px,5vw,64px);padding-block:26px;
+  font-family:var(--mono);font-size:.73rem;color:var(--on-ink-faint)}
+
+/* ── design system page ─────────────────────────────────────── */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+.sw .chip{height:96px}
+.sw .info{padding:12px 0 0;display:flex;flex-direction:column;gap:1px}
+.sw b{font-size:.86rem;font-weight:600}
+.sw code{font-family:var(--mono);font-size:.73rem;color:var(--on-chalk-faint)}
+.typerow{border-top:1px solid var(--rule-chalk);padding-block:26px;display:grid;
+  grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:baseline}
+.typerow .k{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.13em;color:var(--on-chalk-faint)}
+.pri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,36px)}
+.pri .p{display:flex;flex-direction:column;gap:11px}
+.pri .n{font-family:var(--mono);font-size:var(--f-lbl);letter-spacing:.17em;color:var(--ultra)}
+.pri h3{font-size:1.14rem}
+.pri p{font-size:.93rem;color:var(--on-chalk-dim)}
+.logobox{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.logobox>div{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:22px}
+.dont{position:relative}
+
+/* ── probeersel: the playable route puzzle ──────────────────── */
+.puzzle{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(26px,4vw,64px);align-items:center}
+.pboard{display:flex;flex-direction:column;gap:18px;align-items:flex-start;width:100%}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;
+  max-width:430px;position:relative}
+.pcell{aspect-ratio:1;border:1.5px solid var(--rule-ink);background:transparent;
+  color:var(--on-ink);font-family:var(--display);font-weight:700;
+  font-size:clamp(1.3rem,3vw,1.75rem);cursor:pointer;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s,transform .2s,color .2s}
+.pcell:hover:not(:disabled){border-color:var(--on-ink);transform:translateY(-2px)}
+.pcell[data-on="1"]{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.pcell[data-on="1"]::after{content:attr(data-order);position:absolute;top:5px;left:7px;
+  font-family:var(--mono);font-size:.6rem;font-weight:400;opacity:.85}
+.pcell.win{background:var(--tangerine);border-color:var(--tangerine)}
+.pcell:disabled{cursor:default}
+.ptop{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-ink);padding-bottom:14px;width:100%;max-width:430px}
+.ptot{font-family:var(--display);font-weight:700;font-size:2.1rem;
+  letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--on-ink)}
+.ptot.ok{color:var(--tangerine)}
+.pmeta{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.13em;color:var(--on-ink-faint)}
+.plink{background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);
+  font-size:.74rem;color:var(--on-ink-faint);text-decoration:underline;
+  text-underline-offset:3px;transition:color .18s}
+.plink:hover{color:var(--tangerine)}
+.pmsg{min-height:2.6em;font-size:.97rem;color:var(--on-ink-dim)}
+.pmsg.win{color:var(--on-ink)}
+.pwin{display:none;flex-direction:column;gap:18px}
+.pwin.show{display:flex;animation:fadesw .5s cubic-bezier(.2,.75,.3,1)}
+.pintro.hide{display:none}
+
+/* ── the puzzle as a floor plan ─────────────────────────────── */
+.plan{position:relative;border:1px dashed var(--rule-ink);padding:26px 18px 18px;
+  width:100%;max-width:470px}
+.plan>.tag{position:absolute;top:-9px;left:14px;background:var(--ink);
+  padding:0 8px;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--on-ink-faint)}
+.pcell{position:relative;overflow:hidden;flex-direction:column;gap:2px}
+.pcell .rl{position:absolute;top:6px;left:8px;font-family:var(--mono);
+  font-size:.56rem;letter-spacing:.1em;opacity:.5;font-weight:400}
+.pcell::after{content:"";position:absolute;bottom:-1px;left:50%;width:26%;height:3px;
+  margin-left:-13%;background:var(--on-ink-faint);transition:background .2s}
+.pcell[data-on="1"]{background:var(--c,var(--ultra));border-color:var(--c,var(--ultra));color:#fff}
+.pcell[data-on="1"]::after{background:rgba(255,255,255,.7)}
+.pcell[data-on="1"]{animation:pick .34s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pick{from{transform:scale(.86)}to{transform:scale(1)}}
+.pcell.win{animation:cheer .6s ease both}
+@keyframes cheer{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}55%{transform:translateY(0)}}
+.proute{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.proute polyline{fill:none;stroke:var(--chalk);stroke-width:4;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:9 8;opacity:.92;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-17}}
+.walker{position:absolute;width:30px;height:30px;z-index:3;pointer-events:none;
+  opacity:0;transform:translate(-50%,-50%);
+  transition:left .42s cubic-bezier(.4,1.3,.4,1),top .42s cubic-bezier(.4,1.3,.4,1),opacity .2s}
+.walker.on{opacity:1;animation:bob .7s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-4px}}
+
+/* ── prijzen: three stops on a route ────────────────────────── */
+.ladder{position:relative;--sg:clamp(16px,2.4vw,30px)}
+.ladroute{position:absolute;left:calc((100% - 2 * var(--sg)) / 6);top:9px;height:2px;
+  width:calc((2 * (100% - 2 * var(--sg))) / 3 + 2 * var(--sg));
+  background:var(--rule-chalk);z-index:0}
+.ladroute i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--ultra);
+  transition:width 1.5s cubic-bezier(.5,.02,.2,1)}
+.ladder.drawn .ladroute i{width:100%}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:var(--sg);position:relative;z-index:1}
+.stop{display:flex;flex-direction:column}
+.stop .nd{width:20px;height:20px;border-radius:50%;background:var(--chalk);
+  border:2px solid var(--ultra);margin:0 auto 26px}
+.stopcard{background:var(--white);border:1px solid var(--rule-chalk);
+  padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:16px;
+  flex:1;transition:transform .3s cubic-bezier(.2,.75,.3,1),box-shadow .3s}
+.stopcard:hover{transform:translateY(-4px);box-shadow:-8px 12px 0 -2px var(--chalk-3)}
+.stop.last .stopcard{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.stop.last .ticks{color:var(--on-ink-dim)}
+.stop.last .ticks li::before{background:var(--tangerine)}
+.stop.last .price small{color:var(--on-ink-dim)}
+.stopcard h3{font-size:clamp(1.2rem,2vw,1.55rem)}
+.stopcard .who{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.13em;color:var(--on-chalk-faint)}
+.stop.last .who{color:var(--on-ink-faint)}
+.stopcard .btn{align-self:flex-start;margin-top:auto}
+.startnote{display:flex;gap:9px;align-items:flex-start;font-family:var(--mono);
+  font-size:.74rem;color:var(--tangerine);margin-bottom:14px;max-width:26ch}
+.startnote::before{content:"↓";font-size:.95rem;line-height:1.1}
+
+/* ── tier medallion ─────────────────────────────────────────── */
+.stopcard{position:relative;overflow:visible}
+.medal{position:absolute;top:-18px;right:-18px;width:54px;height:54px;border-radius:50%;
+  background:var(--tc);display:flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 0 0 6px var(--chalk-2);z-index:3;
+  transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.stopcard:hover .medal{transform:rotate(-8deg) scale(1.08)}
+.medal i{width:7px;height:7px;border-radius:50%;background:var(--chalk);display:block}
+.stop .nd{border-color:var(--tc)}
+.stop.first .nd,.stop .nd{background:var(--tc);border-color:var(--tc)}
+.stopcard{border-top:3px solid var(--tc)}
+.ticks li::before{background:var(--tc)}
+.stop.last .ticks li::before{background:var(--tc)}
+
+/* ── volgende stap ──────────────────────────────────────────── */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--rule-ink);border:1px solid var(--rule-ink)}
+.nx{background:var(--ink);padding:clamp(24px,2.8vw,34px);display:flex;
+  flex-direction:column;gap:14px;transition:background .25s}
+.nx:hover{background:var(--ink-2)}
+.nx .k{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.14em;color:var(--tangerine)}
+.nx h3{font-size:1.16rem;color:var(--on-ink)}
+.nx p{font-size:.93rem;color:var(--on-ink-dim);flex:1}
+.nx .btn{align-self:flex-start;margin-top:6px}
+.nx .fine{font-family:var(--mono);font-size:.68rem;color:var(--on-ink-faint)}
+.mailform{display:flex;gap:8px;flex-wrap:wrap}
+.mailform input{flex:1;min-width:150px;background:transparent;color:var(--on-ink);
+  border:1.5px solid var(--rule-ink);padding:11px 13px;font-family:var(--body);
+  font-size:.92rem}
+.mailform input::placeholder{color:var(--on-ink-faint)}
+.mailform input:focus{outline:none;border-color:var(--tangerine)}
+.mailform button{background:var(--tangerine);color:var(--ink);border:0;
+  padding:11px 18px;font-weight:600;font-size:.92rem;cursor:pointer;
+  transition:transform .2s}
+.mailform button:hover{transform:translateY(-2px)}
+.mailok{color:var(--tangerine);font-size:.9rem}
+
+@media(max-width:1000px){
+  .puzzle{grid-template-columns:1fr}
+  .stops{grid-template-columns:1fr;gap:28px}
+  .ladroute{display:none}
+  .stop .nd{margin-bottom:16px}
+  .next{grid-template-columns:1fr}
+}
+
+/* ── lesson metadata strip (teacher's view, not student's) ──── */
+.lessonmeta{display:flex;flex-wrap:wrap;gap:0;margin-top:6px;
+  border-top:1px solid var(--rule-ink)}
+.lessonmeta span{display:flex;flex-direction:column;gap:3px;padding:14px 26px 0 0;
+  font-size:.93rem;color:var(--on-ink)}
+.lessonmeta i{font-style:normal;font-family:var(--mono);font-size:var(--f-lbl);
+  text-transform:uppercase;letter-spacing:.13em;color:var(--on-ink-faint)}
+.phold{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;
+  color:var(--on-ink-faint);border:1px dashed var(--rule-ink);padding:5px 9px}
+.fld{background:var(--chalk);border:1.5px solid var(--rule-chalk);padding:12px 14px;
+  font-family:var(--body);font-size:.95rem;color:var(--on-chalk);width:100%}
+.fld:focus{outline:none;border-color:var(--ultra)}
+textarea.fld{resize:vertical;min-height:96px}
+
+/* ── moving photo strip ─────────────────────────────────────── */
+.marquee{overflow:hidden;background:var(--ink);padding-block:0;position:relative}
+.mq-track{display:flex;gap:10px;width:max-content;
+  animation:mq 64s linear infinite}
+.mq-track img{height:clamp(160px,22vw,300px);width:auto;flex:none;object-fit:cover;
+  filter:saturate(1.04)}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── day steps: photo-led ───────────────────────────────────── */
+.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+.day{margin:0;display:flex;flex-direction:column;gap:10px}
+.day img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:8px}
+.day .no{font-family:var(--mono);font-size:var(--f-lbl);letter-spacing:.17em;
+  color:var(--on-chalk-faint)}
+.day h3{font-size:var(--f-h3)}
+.day p{color:var(--on-chalk-dim);font-size:.96rem;max-width:30ch}
+.day .t{font-family:var(--mono);font-size:.74rem;color:var(--ultra)}
+
+/* ── game tiles: photo + one line ───────────────────────────── */
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,22px)}
+.gtile{margin:0;position:relative;overflow:hidden;cursor:pointer;display:block;
+  border:0;padding:0;background:none;text-align:left;width:100%}
+.gtile img{width:100%;aspect-ratio:3/3.6;object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.75,.3,1)}
+.gtile:hover img{transform:scale(1.05)}
+.gtile .ov{position:absolute;inset:auto 0 0 0;padding:52px 18px 18px;
+  background:linear-gradient(transparent,rgba(12,14,19,.88));color:#fff;
+  display:flex;flex-direction:column;gap:5px}
+.gtile h3{font-size:1.18rem;letter-spacing:-.03em;color:#fff}
+.gtile p{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.4}
+.gtile .bar{position:absolute;left:0;top:0;width:100%;height:4px;background:var(--gc)}
+
+/* ── school names on one line ───────────────────────────────── */
+.schoolline{font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.75;
+  color:var(--on-chalk-dim);max-width:76ch}
+
+/* ── quiet fine print under the main CTA ────────────────────── */
+.ctafine{font-size:.9rem;color:rgba(255,255,255,.72);max-width:62ch;line-height:1.6}
+.inlink{background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;
+  text-decoration:underline;text-underline-offset:3px}
+.inlink:hover{color:var(--tangerine)}
+
+@media(max-width:1000px){
+  .daygrid{grid-template-columns:1fr}
+  .gtiles{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){ .mq-track{animation:none} }
+
+/* ── logo-opties testpagina ─────────────────────────────────── */
+.logorow{display:grid;grid-template-columns:2fr 2fr 1fr;gap:2px}
+.lbox{display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,52px);
+  position:relative}
+.lbox.light{background:var(--chalk)}
+.lbox.dark{background:var(--ink)}
+.lbox.small{padding:24px}
+.favlabel{position:absolute;bottom:10px;left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--on-chalk-faint)}
+.lnum{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.14em;color:var(--on-chalk-faint);border:1px solid var(--rule-chalk);
+  padding:5px 10px;white-space:nowrap}
+.ink .lnum{color:var(--on-ink-faint);border-color:var(--rule-ink)}
+.verdict{font-size:.95rem;color:var(--on-chalk-dim);max-width:78ch;
+  border-left:2px solid var(--tangerine);padding-left:16px}
+.verdict b{color:var(--on-chalk);font-weight:600}
+.lcompare{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,4vw,56px);
+  align-items:center;justify-items:center}
+.lcompare>div{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+@media(max-width:780px){
+  .logorow{grid-template-columns:1fr}
+  .lcompare{grid-template-columns:1fr;gap:36px}
+}
+
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,32px)}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.vcol{display:flex;flex-direction:column;gap:14px}
+.vmeta{display:flex;flex-direction:column;gap:4px}
+.vmeta b{font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:-.02em}
+.vmeta span{font-size:.88rem;color:var(--on-chalk-dim)}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+
+/* ── logo page: mockups ─────────────────────────────────────── */
+.mockgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.mockwide{margin-top:2px}
+.mock{width:100%;display:block;background:var(--white);padding:0}
+.mockgrid .mock,.mockwide .mock{background:var(--white)}
+.mocklbl{font-family:var(--mono);font-size:7px;letter-spacing:.14em;
+  text-transform:uppercase;fill:rgba(23,26,46,.42)}
+.penwm{font-family:var(--display);font-weight:600;font-size:15px;fill:#F4F2EA;letter-spacing:-.4px}
+@media(max-width:900px){.mockgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mockgrid{grid-template-columns:1fr}}
+
+.cwhead{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.cwtag{font-family:var(--mono);font-size:var(--f-lbl);text-transform:uppercase;
+  letter-spacing:.15em;color:var(--on-chalk-faint)}
+.cwhead h3{font-size:clamp(1.2rem,2vw,1.6rem)}
+.cwhead p{font-size:.95rem;color:var(--on-chalk-dim);max-width:60ch}
+
+/* ── business cards ─────────────────────────────────────────── */
+.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px)}
+.cardrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{width:100%;display:block;filter:drop-shadow(0 9px 0 rgba(23,26,46,.08))}
+.cwm{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.5px}
+.cname{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.8px}
+.crole{font-family:var(--body);font-size:13px}
+.cmono{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+/* ── header treatment options ───────────────────────────────── */
+.hvars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px)}
+.hvar{display:flex;flex-direction:column;gap:14px}
+.hbar{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid;
+  border-radius:0;min-height:58px}
+.hbrand{display:flex;align-items:center;gap:9px;flex:none}
+.hbrand b{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:-.03em}
+.hnav{font-size:.6rem;flex:1;white-space:nowrap;overflow:hidden}
+.hcta{background:var(--ultra);color:#fff;font-size:.58rem;font-weight:600;
+  padding:6px 9px;white-space:nowrap;flex:none}
+.hmeta{display:flex;flex-direction:column;gap:3px}
+.hmeta b{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:-.02em;color:var(--on-ink)}
+.hmeta span{font-size:.88rem;color:var(--on-ink-dim)}
+@media(max-width:900px){.cardgrid,.hvars{grid-template-columns:1fr}}
+
+/* ── pages / reveal ─────────────────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+.pre{opacity:0;transform:translateY(20px)}
+.rev{opacity:1;transform:none;
+  transition:opacity .75s cubic-bezier(.2,.75,.3,1),transform .75s cubic-bezier(.2,.75,.3,1)}
+
+/* ── responsive ─────────────────────────────────────────────── */
+@media(max-width:1000px){
+  .hero-grid,.shead,.rooms,.ways,.proof,.split{grid-template-columns:1fr}
+  .hero-fig{order:-1;margin-top:0}
+  .hero h1 .l2{padding-left:0}
+  .way.lo,.figs figure:nth-child(2),.game.b,.game.d{margin-top:0}
+  .games{grid-template-columns:1fr}
+  .game.a,.game.b,.game.c,.game.d{grid-column:span 1}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+  .pri{grid-template-columns:1fr}
+  .logobox{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .nav{display:none}
+  .nav.open{display:flex;position:fixed;
+    inset:calc(72px + env(safe-area-inset-top,0px)) 0 auto 0;flex-direction:column;
+    align-items:stretch;background:var(--chalk);border-bottom:1px solid var(--rule-chalk);
+    padding:8px;gap:0;z-index:70}
+  .nav.open button{padding:15px 16px;font-size:1.02rem}
+  .nav.open button[aria-current="true"]::after{left:8px;margin-left:0;bottom:50%;
+    transform:translateY(50%)}
+  .burger{display:block}
+  .hdr .btn-pri{display:none}
+  .rail{grid-template-columns:repeat(2,1fr)}
+  .rail .s{border-left:0;padding-left:0;padding-block:22px;
+    border-top:1px solid var(--rule-ink)}
+  .steps,.figs{grid-template-columns:1fr}
+  .steproute{display:none}
+  .typerow{grid-template-columns:1fr;gap:10px}
+  .spec th{width:auto;display:block;padding-bottom:4px}
+  .spec td{display:block;padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .pre{opacity:1;transform:none}
+  .circled>svg path{stroke-dashoffset:0}
+  .struck::after{transform:scaleX(1)}
+  .steproute i{width:100%}
+}
+</style>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <button class="brand" data-go="home" aria-label="WiskundeWinkel — naar home">
+      <svg class="mark" viewBox="26 44 432 330" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg>
+      <span class="wm">WiskundeWinkel</span>
+    </button>
+    <nav class="nav" id="nav">
+      <button data-go="home">Home</button>
+      <button data-go="projectdag">Projectdag</button>
+      <button data-go="spellen">Spellen</button>
+      <button data-go="docenten">Voor docenten</button>
+      <button data-go="over">Over ons</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <button class="btn btn-pri" data-go="contact">Plan een projectdag<i class="ar"></i></button>
+  </div>
+</header>
+<main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ww" viewBox="26 44 432 330"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></symbol><symbol id="ww-mono" viewBox="26 44 432 330"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="currentColor"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="currentColor"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="currentColor"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="currentColor"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="currentColor"/></symbol></defs></svg>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- hero: says plainly what this is, one ask -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Projectdagen · voortgezet onderwijs</div>
+        <h1>Wiskunde<span class="l2">die je <span class="circled" data-circle>meemaakt<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22,46 C22,20 88,9 152,10 C224,11 282,22 281,45 C280,68 214,79 146,78 C74,77 20,66 21,42 C22,26 54,15 104,11"/></svg></span>.</span></h1>
+        <p class="lead">Wij komen naar jullie school en draaien een wiskundedag voor een hele jaarlaag. Teams, lokalen, een klok die loopt.</p>
+        <div class="acts">
+          <button class="btn btn-pri" data-go="contact">Plan een projectdag<i class="ar"></i></button>
+          <button class="btn btn-out" data-go="projectdag">Zo ziet een dag eruit<i class="ar"></i></button>
+        </div>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <img src="img/aula.jpg" alt="Een volle aula met leerlingen die gekleurde kaarten omhooghouden">
+        <figcaption class="cap">De gezamenlijke start</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- moving photo strip -->
+  <section class="marquee" aria-label="Beelden van projectdagen">
+    <div class="mq-track" id="mqtrack">
+      <img src="img/juichen.jpg" alt="Leerlingen juichen met opdrachtkaarten in de lucht">
+      <img src="img/redeneren.jpg" alt="Leerlingen tekenen een cirkelpatroon op een whiteboard">
+      <img src="img/vloer.jpg" alt="Handen leggen rode kaarten in een route op de vloer">
+      <img src="img/schrijven.jpg" alt="Een leerling vult een rasteropdracht in met een marker">
+      <img src="img/meten.jpg" alt="Maatbekers met oranje vloeistof tijdens een meetopdracht">
+      <img src="img/kring.jpg" alt="Een klas zit in een kring tijdens de uitleg">
+      <img src="img/handen.jpg" alt="Handen werken met gekleurd materiaal op tafel">
+      <img src="img/bewegen.jpg" alt="Leerlingen gehurkt op de grond bij een opdracht">
+      <img src="img/kaarten.jpg" alt="Opdrachtkaarten uitgestald op een tafel">
+      <img src="img/samenwerken.jpg" alt="Leerlingen buigen zich samen over een opdracht">
+      <img src="img/theater.jpg" alt="Begeleiders in kostuum spelen een scène">
+      <img src="img/klas.jpg" alt="Een lokaal vol leerlingen tijdens een spelronde">
+    </div>
+  </section>
+
+  <section class="ink">
+    <div class="wrap">
+      <div class="rail">
+        <div class="s"><b data-count="15" data-suffix="+">0</b><span>Scholen</span></div>
+        <div class="s"><b data-count="270">0</b><span>Leerlingen op één dag</span></div>
+        <div class="s"><b data-count="6">0</b><span>Lokalen</span></div>
+        <div class="s"><b data-count="2020">0</b><span>Opgericht</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how a day looks: photo-led, almost no words -->
+  <section class="band">
+    <div class="wrap stack g56">
+      <h2 style="font-size:var(--f-h2)">Zo ziet een dag eruit.</h2>
+      <div class="daygrid">
+        <figure class="day">
+          <img src="img/kring.jpg" alt="De hele jaarlaag verzamelt in een centrale ruimte">
+          <div class="no">01</div><h3>Start</h3>
+          <p>De hele jaarlaag in de aula. Teams worden gevormd.</p>
+          <span class="t">± 30 min</span>
+        </figure>
+        <figure class="day">
+          <img src="img/samenwerken.jpg" alt="Teams spelen een minispel in een lokaal">
+          <div class="no">02</div><h3>Spelrondes</h3>
+          <p>Langs vier tot zes lokalen. Elk lokaal een ander spel.</p>
+          <span class="t">± 2 uur</span>
+        </figure>
+        <figure class="day">
+          <img src="img/finale.jpg" alt="De prijsuitreiking aan het einde van de dag">
+          <div class="no">03</div><h3>Finale</h3>
+          <p>Punten, winnaar, prijsuitreiking. Er wordt gejuicht.</p>
+          <span class="t">± 30 min</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- games: photo tiles, one line each -->
+  <section class="band chalk-2">
+    <div class="wrap stack g56">
+      <div class="headrow">
+        <h2 style="font-size:var(--f-h2)">Vier spellen.</h2>
+        <button class="btn btn-out" data-go="spellen">Bekijk de spellen<i class="ar"></i></button>
+      </div>
+      <div class="gtiles" id="gamehome"></div>
+    </div>
+  </section>
+
+  <!-- proof: one quote, names on one line -->
+  <section class="band">
+    <div class="wrap stack g40">
+      <div class="proof">
+        <div class="stack g40">
+          <figure class="quote big" style="margin:0">
+            <blockquote>Zoals mijn leerlingen het verwoorden na een lange rekendag: <span class="pull">„deze dag viel echt mee.”</span></blockquote>
+            <figcaption><b>Simone Peters</b>Wiskundedocente · Candea College, Duiven</figcaption>
+          </figure>
+          <figure class="quote sm" style="margin:0">
+            <blockquote>Nog meer enthousiasme bij de leerlingen, en rust bij de docenten. <span class="pull">Volgend jaar staat MATHLAND al bij ons in de agenda.</span></blockquote>
+            <figcaption><b>Marijn</b>Docent Engels · SC Delfland, Delft</figcaption>
+          </figure>
+        </div>
+        <div class="stack g16">
+          <div class="eyebrow">15 scholen gingen jullie voor</div>
+          <p class="schoolline">Nuborgh College · Candea College · Dongemond College · Sint Maartenscollege · Purmerends Scholengroep · Da Vinci College · Insula College · SC Delfland · Montessori Lyceum Oostpoort · OSG Bijlmer · Montessori Lyceum Pax · Vossius Gymnasium · Groevenbeek · Dali College · VSO De Brouwerij</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- try it -->
+  <section class="band ink">
+    <div class="wrap stack g40">
+      <div class="headrow">
+        <h2 style="font-size:var(--f-h2)">Probeer het zelf.</h2>
+      </div>
+      <div class="puzzle">
+        <div class="pboard">
+          <div class="ptop">
+            <span class="ptot" id="ptot">0</span>
+            <span class="pmeta" id="pmeta">0 van 4 lokalen · doel 20</span>
+          </div>
+          <div class="plan">
+            <span class="tag">Plattegrond · begane grond</span>
+            <div class="pgrid" id="pgrid" role="group" aria-label="Routepuzzel: kies vier aangrenzende lokalen"></div>
+          </div>
+          <button class="plink" id="preset" type="button">Opnieuw beginnen</button>
+        </div>
+        <div>
+          <div class="pintro" id="pintro">
+            <p class="lead">Dit is een verdieping met negen lokalen. Loop een route langs vier lokalen die samen precies 20 zijn — je kunt alleen naar een lokaal ernaast.</p>
+            <p class="pmsg" id="pmsg"></p>
+          </div>
+          <div class="pwin" id="pwin">
+            <p style="font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.3;letter-spacing:-.028em;color:var(--on-ink)">Er is meer dan één goede route. Dat is precies het punt.</p>
+            <p class="lead" style="font-size:1rem">In het echt doen vier leerlingen dit samen, in een lokaal, met een klok die loopt.</p>
+            <div class="acts"><button class="btn btn-chalk" data-go="projectdag">Zo werkt een hele dag<i class="ar"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <svg class="bigroute" viewBox="0 0 400 200" aria-hidden="true">
+      <path d="M20,40 L100,170 L180,40 L260,170 L340,40"/>
+      <circle cx="20" cy="40" r="10"/><circle cx="100" cy="170" r="10"/>
+      <circle cx="180" cy="40" r="10"/><circle cx="260" cy="170" r="10"/>
+      <circle cx="340" cy="40" r="10"/>
+    </svg>
+    <div class="wrap stack g32" style="position:relative;z-index:2">
+      <h2>Klaar voor een dag die ze niet vergeten?</h2>
+      <p>Een gesprek van een halfuur. We denken meteen met je mee.</p>
+      <div class="acts">
+        <button class="btn btn-chalk" data-go="contact">Plan een projectdag<i class="ar"></i></button>
+      </div>
+      <p class="ctafine">Liever eerst zelf iets proberen? De losse minispellen zijn gratis — <button class="inlink" data-go="contact">maak een account</button> en je staat er morgen mee voor de klas.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ PROJECTDAG ══════════════════ -->
+<div class="page" id="page-projectdag">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Projectdag</div>
+        <h1>Een mega­spel voor<span class="l2">de hele jaarlaag.</span></h1>
+        <p class="lead">Te spelen met 50 tot 200+ leerlingen. Teams volgen een route langs verschillende lokalen waar minispellen plaatsvinden. Eén dagdeel, op jullie eigen school.</p>
+        <div class="acts">
+          <button class="btn btn-pri" data-go="contact">Plan een intake<i class="ar"></i></button>
+          <button class="btn btn-out" data-go="spellen">Bekijk de spellen<i class="ar"></i></button>
+        </div>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <img src="img/finale.jpg" alt="Een groep leerlingen viert uitbundig met gekleurde opdrachtkaarten in de lucht">
+        <figcaption class="cap">Finale · de puntentelling</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g40">
+      <div class="headrow">
+        <h2 style="font-size:var(--f-h2)">Geschikt als projectweek, als start van een periode, of gewoon als onderbreking.</h2>
+      </div>
+      <div class="figs">
+        <figure>
+          <img loading="lazy" src="img/vloer.jpg" alt="Leerlingen leggen kaarten in een route op de vloer">
+          <figcaption>Teams werken de route af</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="img/schrijven.jpg" alt="Een leerling vult een rasteropdracht in">
+          <figcaption>Elk lokaal een ander spel</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="img/juichen.jpg" alt="Leerlingen juichen bij de prijsuitreiking">
+          <figcaption>En dan de prijsuitreiking</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">De minispellen</div>
+        <div class="stack g16">
+          <h2>Zes lokalen, zes manieren van denken.</h2>
+          <p class="lead">Je stelt de dag zelf samen. Elk minispel spreekt een andere leerstijl aan — zodat élke leerling ergens in de dag degene is die het doorheeft.</p>
+        </div>
+      </div>
+      <div class="rooms">
+        <div class="roomlist" role="tablist" aria-label="Werkvormen per lokaal" id="roomlist"></div>
+        <div class="roompanel" id="roompanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Praktische informatie</div>
+        <div class="stack g16">
+          <h2>Wat je moet weten.</h2>
+        </div>
+      </div>
+      <table class="spec">
+        <tbody>
+          <tr><th>Aantal leerlingen</th><td>Tot 120 per uitvoering. Bij grotere groepen draaien we de projectdag vaker — 270 leerlingen op één dag is de grootste tot nu toe.</td></tr>
+          <tr><th>Doelgroep</th><td>Alle niveaus van het voortgezet onderwijs, klas 1 t/m 4. Ook mogelijk in aangepaste vorm voor speciaal onderwijs.</td></tr>
+          <tr><th>Duur</th><td>Eén dagdeel: gezamenlijke start, vier tot zes spelrondes, finale en prijsuitreiking.</td></tr>
+          <tr><th>Locatie</th><td>Op school. Je hebt meerdere lokalen nodig plus één centrale ruimte — aula of gymzaal.</td></tr>
+          <tr><th>Begeleiding</th><td>Door jullie eigen docenten, door begeleiders van WiskundeWinkel, of een combinatie. Docenten krijgen vooraf instructie en op de dag zelf een draaiboek.</td></tr>
+          <tr><th>Voorbereiding</th><td>Wij leveren het draaiboek, de materialen en de instructie vooraf. Jullie leveren het rooster, de lokalen en de docenten.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- prijzen: drie haltes -->
+  <section class="band chalk-2">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Wat het kost</div>
+        <div class="stack g16">
+          <h2>Drie haltes. Je hoeft niet bij de laatste te beginnen.</h2>
+          <p class="lead">Alles staat open. In de intake rekenen we samen door wat bij jullie past.</p>
+        </div>
+      </div>
+      <div class="ladder" data-ladder>
+        <div class="ladroute" aria-hidden="true"><i></i></div>
+        <div class="stops">
+          <div class="stop first" style="--tc:#00C98D">
+            <div class="nd"></div>
+            <div class="stopcard">
+              <div class="medal" aria-hidden="true"><i></i></div>
+              <div class="who">Voor één docent</div>
+              <h3>Start</h3>
+              <div class="price">Gratis<small>losse minispellen · geen creditcard</small></div>
+              <ul class="ticks">
+                <li>Een aantal complete minispellen voor je eigen klas</li>
+                <li>Alle pdf's, slides en werkbladen</li>
+                <li>Instructies van begin tot eind — klaar voor morgen</li>
+                <li>Eén lesuur, geen voorbereiding van een week</li>
+              </ul>
+              <button class="btn btn-pri" data-go="contact">Maak een gratis account<i class="ar"></i></button>
+            </div>
+          </div>
+          <div class="stop" style="--tc:#3B37FF">
+            <div class="nd"></div>
+            <div class="stopcard">
+              <div class="medal" aria-hidden="true"><i></i><i></i></div>
+              <div class="who">Voor een sectie of jaarlaag</div>
+              <h3>Pro</h3>
+              <div class="price">€500<small>per maand · het complete portaal, jullie draaien de dag</small></div>
+              <ul class="ticks">
+                <li>Alle stappen, draaiboeken en instructies voor een hele projectdag</li>
+                <li>Uitleg om de materialen zelf te maken</li>
+                <li>Online begeleiding van WiskundeWinkel</li>
+                <li>Materialen laten aanleveren — vanaf €400</li>
+                <li>Optioneel een coördinator op de dag zelf — €500 per dagdeel</li>
+              </ul>
+              <button class="btn btn-out" data-go="contact">Bekijk het portaal<i class="ar"></i></button>
+            </div>
+          </div>
+          <div class="stop last" style="--tc:#FF6A1F">
+            <div class="nd"></div>
+            <div class="stopcard">
+              <div class="medal" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="who">Voor een hele jaarlaag</div>
+              <h3>Compleet</h3>
+              <div class="price">vanaf €3.000<small>een hele projectdag, van begin tot eind door ons gedraaid</small></div>
+              <ul class="ticks">
+                <li>Wij bouwen de dag om jullie jaarlaag, rooster en lokalen heen</li>
+                <li>Begeleiders van WiskundeWinkel op locatie</li>
+                <li>Materialen kant-en-klaar aangeleverd</li>
+                <li>Jullie docenten kijken mee en nemen het volgend jaar over</li>
+                <li>Ook voor projectweken, studiedagen en speciaal onderwijs</li>
+              </ul>
+              <button class="btn btn-chalk" data-go="contact">Vraag een offerte aan<i class="ar"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">Projectweken worden meestal een jaar vooruit gepland. Even sparren kan altijd — ook als het pas volgend schooljaar speelt.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Veelgestelde vragen</div>
+        <h2>Wat scholen ons vragen.</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Verzorgen jullie ook de begeleiding van de dag?</summary>
+          <div class="ans">Zeker. Afhankelijk van jullie wensen verzorgen wij de begeleiding deels of geheel. Het doel is dat jullie het daarna zelf kunnen.</div></details>
+        <details><summary>Wat kost een projectdag?</summary>
+          <div class="ans">Alle tarieven staan hierboven. Wat erbij komt hangt af van de groepsgrootte en of wij de dag draaien — dat rekenen we in de intake gewoon samen door.</div></details>
+        <details><summary>Voor welke niveaus zijn de wiskundedagen?</summary>
+          <div class="ans">MATHLAND is er voor klas 1 t/m 4 van de middelbare school, van vmbo b/k/t tot gymnasium. We hebben met alle niveaus gewerkt, en met speciaal onderwijs in aangepaste vorm.</div></details>
+        <details><summary>Onze leerlingen houden niet echt van wiskunde. Gaan ze dit leuk vinden?</summary>
+          <div class="ans">Dat is precies de groep waarvoor we het maken. We gebruiken werkvormen als theater, groepsgesprekken, problem solving, simulatie en werken met de handen — en ja, dat vinden leerlingen leuk.</div></details>
+        <details><summary>Gaat het alleen maar over wiskunde?</summary>
+          <div class="ans">Nee. We kaarten sociale, wetenschappelijke en culturele thema's aan. Het doel is juist laten zien dat alle vakken met elkaar verbonden zijn.</div></details>
+        <details><summary>Hoeveel docenten hebben we nodig?</summary>
+          <div class="ans">Eén begeleider per lokaal. Dat mogen jullie eigen docenten zijn — ook docenten van andere vakken. Zij krijgen vooraf instructie en hoeven zelf geen wiskundeknobbel te hebben.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <svg class="bigroute" viewBox="0 0 400 200" aria-hidden="true">
+      <path d="M20,40 L100,170 L180,40 L260,170 L340,40"/>
+      <circle cx="20" cy="40" r="10"/><circle cx="100" cy="170" r="10"/>
+      <circle cx="180" cy="40" r="10"/><circle cx="260" cy="170" r="10"/>
+      <circle cx="340" cy="40" r="10"/>
+    </svg>
+    <div class="wrap stack g32" style="position:relative;z-index:2">
+      <h2>Past dit bij jullie jaarlaag?</h2>
+      <p>We kijken naar het rooster, de lokalen en de groep, en maken er een dag omheen die past.</p>
+      <div class="acts">
+        <button class="btn btn-chalk" data-go="contact">Plan een intake<i class="ar"></i></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ SPELLEN ══════════════════ -->
+<div class="page" id="page-spellen">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Onze spellen</div>
+        <h1>Elk spel is een<span class="l2">andere wereld.</span></h1>
+        <p class="lead">De structuur is steeds hetzelfde: teams, lokalen, een route, een finale. Wat verandert is het verhaal eromheen — en dat verandert alles voor een leerling die denkt dat wiskunde niets voor hem is.</p>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <img src="img/theater.jpg" alt="Twee begeleiders in kostuum spelen een scène tijdens een projectdag">
+        <figcaption class="cap">Werkvorm: theater</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap"><div class="games" id="gamegrid2"></div></div></section>
+
+  <section class="band chalk-2">
+    <div class="wrap">
+      <div class="split">
+        <div class="stack g24">
+          <div class="eyebrow">Samenwerking</div>
+          <h2>Vakoverstijgend rekenen, gemaakt voor Numo.</h2>
+          <p class="lead">Voor Numo bouwden we een complete spellendag als aanvulling op hun online module Vakoverstijgend rekenen. Hetzelfde principe: wat online abstract blijft, wordt in een lokaal met je klasgenoten iets dat je meemaakt.</p>
+          <div class="acts"><a class="btn btn-out" href="https://www.numo.nl" target="_blank" rel="noopener noreferrer">Bekijk Numo<i class="ar"></i></a></div>
+        </div>
+        <img loading="lazy" src="img/materialen.jpg" alt="Handen pakken materialen uit bakjes tijdens een rekenopdracht">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <div class="wrap stack g32" style="position:relative;z-index:2">
+      <h2>Weet je nog niet welk spel past?</h2>
+      <p>Vertel ons wie de groep is en wat je ermee wilt. Dan kiezen wij het spel dat past.</p>
+      <div class="acts"><button class="btn btn-chalk" data-go="contact">Plan een intake<i class="ar"></i></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ VOOR DOCENTEN ══════════════════ -->
+<div class="page" id="page-docenten">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Voor docenten</div>
+        <h1>Eerst de docent.<span class="l2">Dan de klas.</span></h1>
+        <p class="lead">Een projectdag duurt één dagdeel. Een docent die het zelf kan ontwerpen, verandert er honderd. Daarom draaien we ook studiedagen, workshops en trainingen — voor secties, voor teams, en voor docenten van álle vakken.</p>
+        <div class="acts"><button class="btn btn-pri" data-go="contact">Vraag het aanbod op<i class="ar"></i></button></div>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <img src="img/workshop.jpg" alt="Docenten werken samen aan een opdracht tijdens een workshop">
+        <figcaption class="cap">Workshop gamification · docententeam</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Het aanbod</div>
+        <div class="stack g16">
+          <h2>Drie vormen, oplopend in diepte.</h2>
+          <p class="lead">Van één inspirerend dagdeel tot een sectie die het daarna zelf doet.</p>
+        </div>
+      </div>
+      <div class="next">
+        <div class="nx">
+          <div class="k">Halve of hele dag</div>
+          <h3>Studiedag</h3>
+          <p>Een escaperoom of spellendag voor het hele docententeam. Voor het Dongemond College draaiden we er één voor 150 docenten.</p>
+        </div>
+        <div class="nx">
+          <div class="k">Dagdeel</div>
+          <h3>Workshop gamification</h3>
+          <p>Hoe maak je van je eigen lesstof een spel? Op het Vossius Gymnasium deden twintig docenten van alle vakken mee.</p>
+        </div>
+        <div class="nx">
+          <div class="k">Meerdere sessies</div>
+          <h3>Training</h3>
+          <p>Voor secties die projectdagen zelf willen gaan draaien, met begeleiding die per keer afneemt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <img loading="lazy" src="img/studiedag.jpg" alt="Docenten in groepjes aan tafels tijdens een studiedag">
+        <div class="stack g24">
+          <div class="eyebrow">Waarom een studiedag</div>
+          <h2>Het overtuigt pas echt als je het zelf hebt gespeeld.</h2>
+          <p class="lead">Een uitleg over gamification overtuigt niemand. Een dagdeel zelf in een spel zitten wel — daarna weet een team precies wat het is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <div class="wrap stack g32" style="position:relative;z-index:2">
+      <h2>Een studiedag die niet aanvoelt als een studiedag.</h2>
+      <p>Vertel ons met hoeveel docenten jullie zijn en wat er dit jaar speelt. Dan maken wij er iets van.</p>
+      <div class="acts"><button class="btn btn-chalk" data-go="contact">Neem contact op<i class="ar"></i></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ OVER ONS ══════════════════ -->
+<div class="page" id="page-over">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Over ons · sinds 2020</div>
+        <h1>Jessie wilde méér<span class="l2">met wiskunde.</span></h1>
+        <p class="lead">In 2020 richtte Jessie Goldman WiskundeWinkel op. Ze wist dat ze meer wilde met wiskunde en met groepen mensen dan een lokaal met dertig stoelen toelaat.</p>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <img src="img/jessie.jpg" alt="Jessie Goldman geeft uitleg bij opdrachtkaarten aan de muur">
+        <figcaption class="cap">Jessie Goldman · oprichter</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="narrow stack g40">
+      <p class="manifesto">Het gaat er niet om dat je wiskunde gaat <span class="struck" data-struck>studeren</span>. Het gaat erom dat je een wiskundig probleem <span class="circled" data-circle>aangaat<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M21,45 C21,20 87,9 151,10 C223,11 281,22 280,45 C279,68 213,79 145,78 C73,77 19,66 20,42 C21,26 53,15 103,11"/></svg></span>. Face first.</p>
+      <hr class="rule">
+      <div class="stack g20" style="max-width:62ch">
+        <p class="lead">Bij WiskundeWinkel weten we: iedereen kan wiskundig en logisch nadenken. In het dagelijks leven zijn we daar continu mee bezig, of je er nu goed in bent of niet.</p>
+        <p class="lead">Het doel van school is om leerlingen voor te bereiden op de rest van hun leven. Maar in plaats daarvan houden leerlingen er vaak een angst aan over — soms zelfs een trauma. Door de jaren heen hebben we met allerlei groepen gewerkt: jong en jonger, oud en ouder, wiskundig sterk en juist helemaal niet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Onze specialiteiten</div>
+        <h2>Drie dingen die we heel goed kunnen.</h2>
+      </div>
+      <div class="figs">
+        <figure>
+          <img loading="lazy" src="img/samenwerken.jpg" alt="Leerlingen buigen zich samen over opdrachtkaarten op een tafel">
+          <figcaption>Enorme projectdagen op middelbare scholen</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="img/workshop.jpg" alt="Docenten in overleg tijdens een workshop">
+          <figcaption>Studiedagen en workshops voor docenten</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="img/training.jpg" alt="Een begeleider helpt leerlingen aan een tafel in een lokaal">
+          <figcaption>Trainingen voor secties</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band">
+    <div class="wrap stack g32" style="position:relative;z-index:2">
+      <h2>Betrokken raken?</h2>
+      <p>Als deelnemende school, als toekomstige begeleider, of via een samenwerking. We horen graag van je.</p>
+      <div class="acts"><button class="btn btn-chalk" data-go="contact">Neem contact op<i class="ar"></i></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<div class="page" id="page-contact">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="stack g32">
+        <div class="eyebrow">Kennismaken</div>
+        <h1>Geen verkoop­gesprek.<span class="l2">Gewoon even kijken.</span></h1>
+        <p class="lead">We kijken naar jullie jaarlaag, jullie rooster en jullie lokalen, en maken een dag die daarop past. Wij regelen de rest.</p>
+        <ul class="ticks" style="gap:12px">
+          <li>Antwoord van Jessie zelf</li>
+          <li>Een gesprek van een halfuur, digitaal of op school</li>
+          <li>Ook als het pas volgend schooljaar speelt</li>
+        </ul>
+        <div class="acts">
+          <a class="btn btn-out" href="mailto:info@wiskundewinkel.nl">info@wiskundewinkel.nl<i class="ar"></i></a>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--rule-chalk);padding:clamp(24px,3vw,38px)">
+        <form class="stack g20" id="intakeform" novalidate>
+          <div class="eyebrow">Plan een intake</div>
+          <div class="stack g8">
+            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-naam">Naam</label>
+            <input class="fld" id="f-naam" type="text" autocomplete="name" placeholder="Voor- en achternaam">
+          </div>
+          <div class="stack g8">
+            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-school">School</label>
+            <input class="fld" id="f-school" type="text" autocomplete="organization" placeholder="Naam van de school">
+          </div>
+          <div class="stack g8">
+            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-mail">E-mail</label>
+            <input class="fld" id="f-mail" type="email" autocomplete="email" placeholder="jouw@school.nl">
+          </div>
+          <div class="stack g8">
+            <label class="pmeta" style="color:var(--on-chalk-faint)" for="f-vraag">Waar denken jullie aan?</label>
+            <textarea class="fld" id="f-vraag" rows="4" placeholder="Bijvoorbeeld: 160 leerlingen havo 2, projectweek in maart"></textarea>
+          </div>
+          <button class="btn btn-pri" type="submit" style="align-self:flex-start">Verstuur<i class="ar"></i></button>
+          <span class="fine" id="intakefine" style="font-family:var(--mono);font-size:.68rem;color:var(--on-chalk-faint)">We gebruiken je gegevens alleen om te antwoorden.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- volgende stap -->
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Beginnen</div>
+        <div class="stack g16">
+          <h2>Je hoeft nu nog niets te beslissen.</h2>
+          <p class="lead">Kies wat bij je past. Alle drie zijn gratis, en bij alle drie hoor je niets van ons tenzij je daarom vraagt.</p>
+        </div>
+      </div>
+      <div class="next">
+        <div class="nx">
+          <div class="k">Zelf uitproberen</div>
+          <h3>Gratis account</h3>
+          <p>Een aantal complete minispellen voor je eigen les. Inclusief slides, werkbladen en een draaiboek. Je kunt er morgen mee voor de klas staan.</p>
+          <button class="btn btn-chalk" data-go="contact">Account aanmaken<i class="ar"></i></button>
+          <span class="fine">Geen creditcard · geen verkoopgesprek</span>
+        </div>
+        <div class="nx">
+          <div class="k">Op de hoogte</div>
+          <h3>Elke maand één spel</h3>
+          <p>Eén minispel per maand in je inbox, klaar om te spelen. Geen nieuwsbrief over onszelf — gewoon een spel.</p>
+          <form class="mailform" id="mailform" novalidate>
+            <label for="mailin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">E-mailadres</label>
+            <input id="mailin" type="email" placeholder="jouw@school.nl" autocomplete="email">
+            <button type="submit">Stuur maar</button>
+          </form>
+          <span class="fine" id="mailfine">Eén mail per maand · uitschrijven met één klik</span>
+        </div>
+        <div class="nx">
+          <div class="k">Alles op papier</div>
+          <h3>Eén A4 met alles erop</h3>
+          <p>Programma, kosten en aantallen op één pagina. Handig om te bewaren of door te sturen.</p>
+          <button class="btn btn-out" data-go="contact">Stuur me de pdf<i class="ar"></i></button>
+          <span class="fine">Eén A4 · geen inschrijving nodig</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ DESIGNSYSTEEM ══════════════════ -->
+<div class="page" id="page-system">
+  <section class="hero wrap">
+    <div class="stack g32" style="max-width:66ch">
+      <div class="eyebrow">Designsysteem · v1</div>
+      <h1>Stukken en route.</h1>
+      <p class="lead">Het merk heeft twee vormen die hetzelfde zeggen. Het <em>logo</em> toont de stukken: vier teams die in elkaar klikken tot één W. De <em>site</em> toont de route: de lijn die teams die dag door de school aflegt. Samen zijn ze de dag, uit elkaar gehaald.</p>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Logo</div>
+        <div class="stack g16">
+          <h2>Vijf stukken, één W.</h2>
+          <p class="lead">De W bestaat uit vijf losse puzzelstukken: drie boven, twee eronder, verbonden door een nok en een uitsparing. Geen lijngrafiek en geen pictogram — een letter die uit losse delen is opgebouwd, zoals een projectdag uit losse teams bestaat.</p>
+        </div>
+      </div>
+      <div class="logobox">
+        <div style="background:var(--chalk)"><svg viewBox="26 44 432 330" style="width:100%;max-width:210px" aria-label="Logo op chalk"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg></div>
+        <div style="background:var(--ink)"><svg viewBox="26 44 432 330" style="width:100%;max-width:210px" aria-label="Logo op inkt"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg></div>
+        <div style="background:var(--ultra)"><svg viewBox="26 44 432 330" style="width:100%;max-width:210px" aria-label="Logo in een kleur"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#F4F2EA"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#F4F2EA"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#F4F2EA"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#F4F2EA"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#F4F2EA"/></svg></div>
+      </div>
+      <div class="pri">
+        <div class="p"><div class="n">Constructie</div><p>Vijf gesloten vormen op een vlak van 432×330, zonder omlijning en zonder verloop. De stukken raken elkaar nergens: overal zit een smalle kier, en die kier hoort bij het logo. Nooit dichtschuiven.</p></div>
+        <div class="p"><div class="n">Nok en uitsparing</div><p>Twee stukken dragen het puzzelmotief: linksboven steekt een ronde nok uit, rechtsonder zit de bijbehorende uitsparing. Die twee blijven altijd rond — nooit hoekig wegsimplificeren.</p></div>
+        <div class="p"><div class="n">Eén kleur waar het moet</div><p>Het logo is de enige plek waar het hele palet tegelijk verschijnt. Op een gekleurde ondergrond valt het blauwe stuk weg; gebruik daar de versie in één kleur. Diezelfde versie is de basis voor favicon, stempel en borduurwerk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Kleur</div>
+        <div class="stack g16">
+          <h2>Eén felle kleur, streng gedoseerd.</h2>
+          <p class="lead">Chalk is de hoofdgrond — licht leest professioneler voor een docent dan een donkere site. Ultramarijn is het enige echte accent. Oranje is de markeerstift: alleen voor aandacht en aantekeningen. Munt en roze bestaan uitsluitend om spellen uit elkaar te houden.</p>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#171A2E"></div><div class="info"><b>Inkt</b><code>#171A2E</code></div></div>
+        <div class="sw"><div class="chip" style="background:#F4F2EA;border:1px solid var(--rule-chalk)"></div><div class="info"><b>Chalk</b><code>#F4F2EA</code></div></div>
+        <div class="sw"><div class="chip" style="background:#3B37FF"></div><div class="info"><b>Ultramarijn</b><code>#3B37FF</code></div></div>
+        <div class="sw"><div class="chip" style="background:#FF6A1F"></div><div class="info"><b>Markeerstift</b><code>#FF6A1F</code></div></div>
+        <div class="sw"><div class="chip" style="background:#00C98D"></div><div class="info"><b>Munt</b><code>#00C98D</code></div></div>
+        <div class="sw"><div class="chip" style="background:#FF5C9A"></div><div class="info"><b>Roze</b><code>#FF5C9A</code></div></div>
+      </div>
+      <div class="note">Regel: ultramarijn en oranje staan nooit samen in één vlak groter dan een knop. De felheid mag maar op één plek tegelijk.</div>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">Typografie</div>
+        <div class="stack g16">
+          <h2>Familjen Grotesk &amp; Schibsted Grotesk.</h2>
+          <p class="lead">Familjen Grotesk heeft schuine afsnedes en een lichte eigenzinnigheid — warm zonder kinderlijk te worden. Schibsted Grotesk eronder is neutraal en scherp op scherm. DM Mono draagt alle data, labels en aantekeningen.</p>
+        </div>
+      </div>
+      <div>
+        <div class="typerow"><div class="k">Display / 700</div><div style="font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.045em;line-height:1.02">Wiskunde die je meemaakt</div></div>
+        <div class="typerow"><div class="k">Kop / 600</div><div style="font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.03em">Zes lokalen, zes manieren van denken</div></div>
+        <div class="typerow"><div class="k">Lead / 400</div><div style="font-size:var(--f-lead);color:var(--on-chalk-dim);line-height:1.5">Teams volgen een route langs verschillende lokalen waar minispellen plaatsvinden.</div></div>
+        <div class="typerow"><div class="k">Broodtekst</div><div style="max-width:62ch">Het gaat er niet om dat elke leerling wiskunde gaat studeren. Het gaat erom dat ze een wiskundig probleem aangaan. Face first.</div></div>
+        <div class="typerow"><div class="k">Data / mono</div><div style="font-family:var(--mono);font-variant-numeric:tabular-nums">± 30 MIN · 4–6 LOKALEN · 50–200+ LEERLINGEN · €500 P/M</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Principes</div>
+        <div class="stack g16">
+          <h2>Waar dit systeem op stuurt.</h2>
+          <p class="lead">Elke keuze hieronder is te herleiden tot één spanning: de dag voelt voor leerlingen als chaos en moet voor een teamleider voelen als een plan.</p>
+        </div>
+      </div>
+      <div class="pri">
+        <div class="p"><div class="n">01</div><h3 style="color:var(--on-ink)">Structuur draagt de energie</h3><p style="color:var(--on-ink-dim)">Strak raster, harde hoeken, alles op de lijn. Binnen dat raster mag de kleur en de fotografie luid zijn. De vorm zegt: dit is georganiseerd. De inhoud zegt: dit is leuk.</p></div>
+        <div class="p"><div class="n">02</div><h3 style="color:var(--on-ink)">De hand is zichtbaar</h3><p style="color:var(--on-ink-dim)">De markeerstiftcirkel, de doorhaling, de kantlijnnotities. Precies drie cirkels op de hele site, nooit als versiering. Het bewijs dat hier een mens achter zit, niet een template.</p></div>
+        <div class="p"><div class="n">03</div><h3 style="color:var(--on-ink)">Eerlijk is het sterkste argument</h3><p style="color:var(--on-ink-dim)">Prijzen open en bloot, de gratis optie als startpunt aangewezen, en de erkenning dat het schermpje de dunne versie is. Concurrenten verbergen hun tarieven; dat maakt transparantie hier een merkkeuze.</p></div>
+        <div class="p"><div class="n">04</div><h3 style="color:var(--on-ink)">Ritme boven regelmaat</h3><p style="color:var(--on-ink-dim)">Geen enkele sectie heeft dezelfde opbouw als de vorige. Smalle kolom, dan volle breedte. Zeven-vijf, nooit zes-zes. Een raster dat overal hetzelfde is, leest als automatisch gegenereerd.</p></div>
+        <div class="p"><div class="n">05</div><h3 style="color:var(--on-ink)">Beweging volgt de route</h3><p style="color:var(--on-ink-dim)">Alles wat animeert, reist: de lijn tekent zich, de knoop loopt mee, de cirkel wordt getrokken. Niets fade-t zomaar in. Eén georkestreerd moment per scherm, daarna stilte.</p></div>
+        <div class="p"><div class="n">06</div><h3 style="color:var(--on-ink)">Foto's van echte dagen</h3><p style="color:var(--on-ink-dim)">Documentair, nooit stock, nooit zwaar overlay over gezichten. De fysieke kaarten in die foto's zijn geel, roze en rood — daar komt het accentpalet vandaan, niet andersom.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">Beweging</div>
+        <div class="stack g16">
+          <h2>Vijf animaties. Meer niet.</h2>
+        </div>
+      </div>
+      <table class="spec">
+        <tbody>
+          <tr><th>Routelijn</th><td>Tekent zich van links naar rechts bij het laden, 1,5&nbsp;s. Knopen poppen na elkaar. Gebruikt onder de hero en bij de drie stappen.</td></tr>
+          <tr><th>Markeerstiftcirkel</th><td>Onregelmatige ellips met overschot, getekend in 1,05&nbsp;s via <code style="font-family:var(--mono);font-size:.85em">stroke-dashoffset</code>. Exact drie keer op de hele site.</td></tr>
+          <tr><th>Reizende knoop</th><td>De oranje stip loopt de route af in het logo en onder de hero. Traag, doorlopend, nooit opvallend.</td></tr>
+          <tr><th>Sectie-onthulling</th><td>18&nbsp;px omhoog met opacity, alleen voor secties onder de vouw. Wat direct zichtbaar is, staat altijd al in rust.</td></tr>
+          <tr><th>Hover</th><td>2&nbsp;px omhoog, harde offset-schaduw in chalk-3. Geen zachte schaduwen — die horen bij een ander soort bedrijf.</td></tr>
+          <tr><th>Reduced motion</th><td>Alles uit, eindtoestanden direct zichtbaar. De site verliest er niets door.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">De trechter</div>
+        <div class="stack g16">
+          <h2>Waarom de gratis optie vooraan staat.</h2>
+          <p class="lead">Een docent mag geen €3.000 uitgeven. Een teamleider wel, maar alleen in een projectweek die een jaar vooruit is gepland. „Boek een dag” is dus voor bijna elke bezoeker de verkeerde eerste vraag.</p>
+        </div>
+      </div>
+      <table class="spec">
+        <tbody>
+          <tr><th>1 · Binnenkomst</th><td>De routepuzzel vraagt niets: geen e-mail, geen account. Laten zien werkt beter dan beweren.</td></tr>
+          <tr><th>2 · Zelf proberen</th><td>Gratis account met complete minispellen voor de eigen les. Eén lesuur, niemands toestemming nodig. Dit is de echte eerste aankoop — alleen kost hij niets.</td></tr>
+          <tr><th>3 · Warm blijven</th><td>Eén minispel per maand in de inbox. Geen nieuwsbrief over onszelf. Overbrugt de zes tot twaalf maanden tot het roostermoment.</td></tr>
+          <tr><th>4 · Intern verkopen</th><td>Eén A4 met programma, tarieven en referenties. De docent is nu ambassadeur en heeft munitie nodig voor iemand die deze site nooit zal lezen.</td></tr>
+          <tr><th>5 · Intake</th><td>Een halfuur, vrijblijvend, met de belofte dat we eerlijk zeggen of het past. De prijzen stonden al open op de site, dus het gesprek gaat over de inhoud.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">De aanbeveling „hier beginnen de meeste scholen” wijst bewust naar de gratis optie. Dat ontwapent, en het is bovendien de route die feitelijk het vaakst tot een boeking leidt.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ HET LOGO ══════════════════ -->
+<div class="page" id="page-logolab">
+  <section class="hero wrap">
+    <div class="stack g24" style="max-width:60ch">
+      <div class="eyebrow">Het merkteken</div>
+      <h1>Vijf stukken<br>die samen kloppen.</h1>
+      <p class="lead">Het logo is geen pictogram dat naast de naam is gezet. Het is de naam: een W, opgebouwd uit vijf losse puzzelstukken die pas samen één letter vormen.</p>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g32">
+      <div class="headrow"><h2 style="font-size:var(--f-h2)">Op de ondergronden die de site gebruikt</h2></div>
+      <div class="logorow" style="grid-template-columns:repeat(3,1fr)">
+        <div class="lbox" style="background:var(--chalk)"><svg viewBox="26 44 432 330" style="width:100%;max-width:215px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel">Chalk · de hoofdgrond</span></div>
+        <div class="lbox" style="background:var(--ink)"><svg viewBox="26 44 432 330" style="width:100%;max-width:215px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel" style="color:var(--on-ink-faint)">Inkt · donkere banen en footer</span></div>
+        <div class="lbox" style="background:var(--ultra)"><svg viewBox="26 44 432 330" style="width:100%;max-width:215px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#F4F2EA"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#F4F2EA"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#F4F2EA"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#F4F2EA"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#F4F2EA"/></svg><span class="favlabel" style="color:rgba(255,255,255,.55)">Gekleurde grond · één kleur</span></div>
+      </div>
+      <div class="logorow" style="grid-template-columns:repeat(4,1fr)">
+        <div class="lbox" style="background:var(--chalk);padding:22px"><svg viewBox="26 44 432 330" style="width:100%;max-width:110px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel">110 px</span></div>
+        <div class="lbox" style="background:var(--chalk);padding:22px"><svg viewBox="26 44 432 330" style="width:100%;max-width:64px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel">64 px</span></div>
+        <div class="lbox" style="background:var(--chalk);padding:22px"><svg viewBox="26 44 432 330" style="width:100%;max-width:36px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel">36 px · de header</span></div>
+        <div class="lbox" style="background:var(--chalk);padding:22px"><svg viewBox="26 44 432 330" style="width:100%;max-width:22px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg><span class="favlabel">22 px · te klein</span></div>
+      </div>
+      <div class="note">Onder ongeveer 32&nbsp;px lopen de vijf stukken visueel aan elkaar vast. Voor favicon en app-icoon is daarom een vereenvoudigde versie nodig — die staat nog op de lijst.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Waarom dit logo</div>
+        <div class="stack g16">
+          <h2>De vorm zegt wat het bedrijf doet.</h2>
+          <p class="lead">Een projectdag is één jaarlaag, opgeknipt in teams die los van elkaar door de school lopen en pas aan het eind samen iets blijken te hebben opgelost. Dat is precies wat het merkteken laat zien.</p>
+        </div>
+      </div>
+      <div class="pri">
+        <div class="p"><div class="n">01</div><h3>Losse delen, één geheel</h3><p>Vijf stukken die elk op zichzelf niets betekenen. Pas samen zijn het een letter. Geen enkel stuk raakt een ander — overal zit een kier, en die kier hoort bij het logo.</p></div>
+        <div class="p"><div class="n">02</div><h3>Een puzzel, geen diagram</h3><p>De nok linksboven en de uitsparing rechtsonder maken er onmiskenbaar een puzzel van. Dat is een bewuste keuze tegen het alternatief: lijnen en knopen lezen als techbedrijf, en dit is een creatief bedrijf.</p></div>
+        <div class="p"><div class="n">03</div><h3>Zacht, niet kinderlijk</h3><p>Ronde hoeken en dikke vlakken. Genoeg speelsheid om te laten zien dat de dag leuk is, genoeg gewicht om serieus genomen te worden door iemand die er tweehonderd leerlingen aan toevertrouwt.</p></div>
+        <div class="p"><div class="n">04</div><h3>Plat, met opzet</h3><p>Geen verloop, geen 3D-rand, geen glans. Niet alleen omdat de site plat is, maar omdat een plat logo overal werkt: geborduurd op een hoodie, gestanst als magneet, in één kleur gedrukt op een factuur.</p></div>
+        <div class="p"><div class="n">05</div><h3>Het is jullie eigen ontwerp</h3><p>De vorm komt niet van mij. Het idee en de opbouw lagen er al; ik heb ze overgetrokken tot vector, de verlopen eruit gehaald en de kleuren op de huisstijl gezet.</p></div>
+        <div class="p"><div class="n">06</div><h3>Het draagt de hele jaarlaag</h3><p>Vijf kleuren betekent vijf teams. Op de dag zelf kan elk team een kleur uit het logo krijgen — op de kaarten, de armbandjes en de puntentelling. Dan is het merkteken ook spelmateriaal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">Waarom deze kleuren</div>
+        <div class="stack g16">
+          <h2>Ze lagen al op tafel.</h2>
+          <p class="lead">Het palet is niet bedacht en daarna op de foto's gelegd — het komt uit de foto's. De opdrachtkaarten die leerlingen op een projectdag in handen hebben zijn geel, roze, rood en groen. Dat zijn de accenten geworden.</p>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#FF6A1F"></div><div class="info"><b>Tangerine</b><code>#FF6A1F</code></div></div>
+        <div class="sw"><div class="chip" style="background:#00C98D"></div><div class="info"><b>Munt</b><code>#00C98D</code></div></div>
+        <div class="sw"><div class="chip" style="background:#3B37FF"></div><div class="info"><b>Ultramarijn</b><code>#3B37FF</code></div></div>
+        <div class="sw"><div class="chip" style="background:#FF5C9A"></div><div class="info"><b>Roze</b><code>#FF5C9A</code></div></div>
+        <div class="sw"><div class="chip" style="background:#6E6BFF"></div><div class="info"><b>Lichte ultramarijn</b><code>#6E6BFF</code></div></div>
+      </div>
+      <div class="note">Het logo is de enige plek waar alle vijf tegelijk verschijnen. Overal elders op de site is het streng gerantsoeneerd: ultramarijn doet het werk, oranje is de markeerstift, en munt en roze bestaan alleen om spellen uit elkaar te houden. Daardoor blijft het logo het luidste wat er staat.</div>
+    </div>
+  </section>
+
+  <section class="band chalk-2">
+    <div class="wrap stack g56">
+      <div class="shead">
+        <div class="eyebrow">In het echt</div>
+        <div class="stack g16">
+          <h2>Waar het terechtkomt.</h2>
+          <p class="lead">Een projectdag is voor het grootste deel een fysiek ding: kaarten, tassen, begeleiders in een hoodie, een prijsuitreiking. Het merkteken moet dus vooral buiten het scherm werken. Twee dragers volstaan.</p>
+        </div>
+      </div>
+      <div class="cwhead"><span class="cwtag">Hoofdvariant</span><h3>Donker</h3>
+        <p>Inkt als drager, het logo in vijf kleuren. Dit is de standaard: de kleuren staan er het felst op en het vuil valt niet op tijdens een projectdag.</p></div>
+      <div class="mockgrid"><svg viewBox="0 0 200 196" class="mock"><path d="M62,40 C62,31 79,25 100,25 C121,25 138,31 138,40 L168,54 L178,100 L157,108 L153,170 C153,177 148,181 141,181 L59,181 C52,181 47,177 47,170 L43,108 L22,100 L32,54 Z" fill="#171A2E"/><path d="M76,28 C80,48 120,48 124,28" fill="none" stroke="#2B3052" stroke-width="5" stroke-linecap="round"/><path d="M88,44 L88,62 M112,44 L112,62" stroke="#3A4064" stroke-width="3" stroke-linecap="round"/><path d="M70,128 L130,128 L134,158 L66,158 Z" fill="none" stroke="#2B3052" stroke-width="3"/><use href="#ww" x="66" y="66.0" width="40" height="30.6"/><text x="100" y="192" text-anchor="middle" class="mocklbl">Hoodie · begeleiders</text></svg><svg viewBox="0 0 200 150" class="mock"><path d="M42,96 C42,50 68,30 100,30 C132,30 158,50 158,96 Z" fill="#171A2E"/><circle cx="100" cy="30" r="5" fill="#2B3052"/><path d="M100,32 L100,96 M74,36 C68,58 66,78 66,96 M126,36 C132,58 134,78 134,96" fill="none" stroke="#2B3052" stroke-width="1.6"/><path d="M42,96 C24,98 12,106 12,114 C12,120 40,124 100,124 C160,124 188,120 188,114 C188,106 176,98 158,96 Z" fill="#0F1220"/><use href="#ww" x="74" y="54.0" width="52" height="39.7"/><text x="100" y="146" text-anchor="middle" class="mocklbl">Pet · op de dag zelf</text></svg><svg viewBox="0 0 160 206" class="mock"><rect x="22" y="14" width="116" height="172" rx="7" fill="#171A2E"/><rect x="22" y="14" width="13" height="172" rx="7" fill="#0F1220"/><rect x="118" y="14" width="7" height="172" fill="#FF6A1F"/><use href="#ww" x="52" y="72.0" width="58" height="44.3"/><text x="80" y="200" text-anchor="middle" class="mocklbl">Schrift · docentenpakket</text></svg><svg viewBox="0 0 180 206" class="mock"><path d="M34,58 L146,58 L154,186 L26,186 Z" fill="#171A2E"/><path d="M62,58 C62,28 74,18 90,18 C106,18 118,28 118,58" fill="none" stroke="#2B3052" stroke-width="7"/><use href="#ww" x="56" y="92.0" width="68" height="51.9"/><text x="90" y="200" text-anchor="middle" class="mocklbl">Tas · materialen per lokaal</text></svg><svg viewBox="0 0 200 196" class="mock"><rect x="10" y="8" width="180" height="170" rx="8" fill="#E9E7E0" stroke="#D6D3C9" stroke-width="2"/><rect x="24" y="40" width="7" height="106" rx="3.5" fill="#CFCCC1"/><g transform="rotate(-5 116 92)"><rect x="66" y="52" width="100" height="80" rx="10" fill="#171A2E"/><use href="#ww" x="78" y="68.0" width="76" height="58.1"/></g><text x="100" y="192" text-anchor="middle" class="mocklbl">Magneet · in de lerarenkamer</text></svg><svg viewBox="0 0 200 180" class="mock"><circle cx="100" cy="84" r="66" fill="#171A2E"/><circle cx="100" cy="84" r="66" fill="none" stroke="#2B3052" stroke-width="4" stroke-dasharray="3 6"/><use href="#ww" x="62" y="60.0" width="76" height="58.1"/><text x="100" y="174" text-anchor="middle" class="mocklbl">Sticker · prijsuitreiking</text></svg></div>
+      <div class="mockwide"><svg viewBox="0 0 260 90" class="mock"><rect x="26" y="32" width="186" height="24" rx="12" fill="#171A2E"/><path d="M212,32 L244,44 L212,56 Z" fill="#2B3052"/><circle cx="243" cy="44" r="2.6" fill="#F4F2EA"/><rect x="36" y="24" width="9" height="30" rx="4.5" fill="#FF6A1F"/><use href="#ww-mono" x="58" y="31.5" width="32" height="24.4" color="#F4F2EA"/><text x="104" y="49" class="penwm" style="fill:#F4F2EA">WiskundeWinkel</text><text x="130" y="84" text-anchor="middle" class="mocklbl">Pen · in elk teampakket</text></svg></div>
+      <div class="cwhead" style="margin-top:clamp(32px,4vw,56px)"><span class="cwtag">Tweede variant</span><h3>Cream</h3>
+        <p>Voor lichtere dragers en drukwerk. Zelfde logo, zelfde plaatsing — alleen de drager wisselt.</p></div>
+      <div class="mockgrid"><svg viewBox="0 0 200 196" class="mock"><path d="M62,40 C62,31 79,25 100,25 C121,25 138,31 138,40 L168,54 L178,100 L157,108 L153,170 C153,177 148,181 141,181 L59,181 C52,181 47,177 47,170 L43,108 L22,100 L32,54 Z" fill="#EDEADE"/><path d="M76,28 C80,48 120,48 124,28" fill="none" stroke="#D3CEBB" stroke-width="5" stroke-linecap="round"/><path d="M88,44 L88,62 M112,44 L112,62" stroke="#C6C0AA" stroke-width="3" stroke-linecap="round"/><path d="M70,128 L130,128 L134,158 L66,158 Z" fill="none" stroke="#D3CEBB" stroke-width="3"/><use href="#ww" x="66" y="66.0" width="40" height="30.6"/><text x="100" y="192" text-anchor="middle" class="mocklbl">Hoodie · begeleiders</text></svg><svg viewBox="0 0 200 150" class="mock"><path d="M42,96 C42,50 68,30 100,30 C132,30 158,50 158,96 Z" fill="#EDEADE"/><circle cx="100" cy="30" r="5" fill="#D3CEBB"/><path d="M100,32 L100,96 M74,36 C68,58 66,78 66,96 M126,36 C132,58 134,78 134,96" fill="none" stroke="#D3CEBB" stroke-width="1.6"/><path d="M42,96 C24,98 12,106 12,114 C12,120 40,124 100,124 C160,124 188,120 188,114 C188,106 176,98 158,96 Z" fill="#DFDBCB"/><use href="#ww" x="74" y="54.0" width="52" height="39.7"/><text x="100" y="146" text-anchor="middle" class="mocklbl">Pet · op de dag zelf</text></svg><svg viewBox="0 0 160 206" class="mock"><rect x="22" y="14" width="116" height="172" rx="7" fill="#EDEADE"/><rect x="22" y="14" width="13" height="172" rx="7" fill="#DFDBCB"/><rect x="118" y="14" width="7" height="172" fill="#FF6A1F"/><use href="#ww" x="52" y="72.0" width="58" height="44.3"/><text x="80" y="200" text-anchor="middle" class="mocklbl">Schrift · docentenpakket</text></svg><svg viewBox="0 0 180 206" class="mock"><path d="M34,58 L146,58 L154,186 L26,186 Z" fill="#EDEADE"/><path d="M62,58 C62,28 74,18 90,18 C106,18 118,28 118,58" fill="none" stroke="#D3CEBB" stroke-width="7"/><use href="#ww" x="56" y="92.0" width="68" height="51.9"/><text x="90" y="200" text-anchor="middle" class="mocklbl">Tas · materialen per lokaal</text></svg><svg viewBox="0 0 200 196" class="mock"><rect x="10" y="8" width="180" height="170" rx="8" fill="#E9E7E0" stroke="#D6D3C9" stroke-width="2"/><rect x="24" y="40" width="7" height="106" rx="3.5" fill="#CFCCC1"/><g transform="rotate(-5 116 92)"><rect x="66" y="52" width="100" height="80" rx="10" fill="#FDFCF8"/><use href="#ww" x="78" y="68.0" width="76" height="58.1"/></g><text x="100" y="192" text-anchor="middle" class="mocklbl">Magneet · in de lerarenkamer</text></svg><svg viewBox="0 0 200 180" class="mock"><circle cx="100" cy="84" r="66" fill="#F4F2EA"/><circle cx="100" cy="84" r="66" fill="none" stroke="#D3CEBB" stroke-width="4" stroke-dasharray="3 6"/><use href="#ww" x="62" y="60.0" width="76" height="58.1"/><text x="100" y="174" text-anchor="middle" class="mocklbl">Sticker · prijsuitreiking</text></svg></div>
+      <div class="mockwide"><svg viewBox="0 0 260 90" class="mock"><rect x="26" y="32" width="186" height="24" rx="12" fill="#EDEADE"/><path d="M212,32 L244,44 L212,56 Z" fill="#D3CEBB"/><circle cx="243" cy="44" r="2.6" fill="#171A2E"/><rect x="36" y="24" width="9" height="30" rx="4.5" fill="#FF6A1F"/><use href="#ww-mono" x="58" y="31.5" width="32" height="24.4" color="#171A2E"/><text x="104" y="49" class="penwm" style="fill:#171A2E">WiskundeWinkel</text><text x="130" y="84" text-anchor="middle" class="mocklbl">Pen · in elk teampakket</text></svg></div>
+      <div class="note">Vijf kleuren borduren of zeefdrukken kost per kleur. Voor kleine dragers — pennen, lanyards, een stempel — gaat het logo daarom naar één kleur.</div>
+    </div>
+  </section>
+
+<section class="band chalk-2">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">Visitekaartje</div>
+        <div class="stack g16">
+          <h2>Voor- en achterkant.</h2>
+          <p class="lead">Zelfde logo, zelfde letters, zelfde kleuren als de site. De voorkant doet niets anders dan het merkteken laten zien; alle informatie staat achterop.</p>
+        </div>
+      </div>
+      <div class="cardgrid"><div class="cardpair"><div class="cardrow"><svg viewBox="0 0 340 220" class="card"><rect width="340" height="220" rx="8" fill="#171A2E"/><rect x="0" y="0" width="340" height="7" rx="3.5" fill="#FF6A1F"/><use href="#ww" x="116" y="78.0" width="108" height="82.5"/><text x="170" y="176" text-anchor="middle" class="cwm" style="fill:#F4F2EA">WiskundeWinkel</text><text x="170" y="196" text-anchor="middle" class="cmono" style="fill:rgba(244,242,234,.62)">wiskundewinkel.nl</text></svg><svg viewBox="0 0 340 220" class="card"><rect width="340" height="220" rx="8" fill="#171A2E"/><use href="#ww" x="28" y="26.0" width="44" height="33.6"/><text x="28" y="118" class="cname" style="fill:#F4F2EA">Jessie Goldman</text><text x="28" y="140" class="crole" style="fill:rgba(244,242,234,.62)">Oprichter</text><line x1="28" y1="156" x2="312" y2="156" stroke="rgba(244,242,234,.18)" stroke-width="1"/><text x="28" y="176" class="cmono" style="fill:rgba(244,242,234,.62)">info@wiskundewinkel.nl</text><text x="28" y="192" class="cmono" style="fill:rgba(244,242,234,.62)">wiskundewinkel.nl</text><text x="312" y="192" text-anchor="end" class="cmono" style="fill:#FF6A1F">Projectdagen · vo</text></svg></div><span class="cwtag" style="margin-top:12px;display:block">Donker · hoofdvariant</span></div><div class="cardpair"><div class="cardrow"><svg viewBox="0 0 340 220" class="card"><rect width="340" height="220" rx="8" fill="#F4F2EA"/><rect x="0" y="0" width="340" height="7" rx="3.5" fill="#3B37FF"/><use href="#ww" x="116" y="78.0" width="108" height="82.5"/><text x="170" y="176" text-anchor="middle" class="cwm" style="fill:#171A2E">WiskundeWinkel</text><text x="170" y="196" text-anchor="middle" class="cmono" style="fill:rgba(23,26,46,.62)">wiskundewinkel.nl</text></svg><svg viewBox="0 0 340 220" class="card"><rect width="340" height="220" rx="8" fill="#F4F2EA"/><use href="#ww" x="28" y="26.0" width="44" height="33.6"/><text x="28" y="118" class="cname" style="fill:#171A2E">Jessie Goldman</text><text x="28" y="140" class="crole" style="fill:rgba(23,26,46,.62)">Oprichter</text><line x1="28" y1="156" x2="312" y2="156" stroke="rgba(23,26,46,.16)" stroke-width="1"/><text x="28" y="176" class="cmono" style="fill:rgba(23,26,46,.62)">info@wiskundewinkel.nl</text><text x="28" y="192" class="cmono" style="fill:rgba(23,26,46,.62)">wiskundewinkel.nl</text><text x="312" y="192" text-anchor="end" class="cmono" style="fill:#3B37FF">Projectdagen · vo</text></svg></div><span class="cwtag" style="margin-top:12px;display:block">Cream · tweede variant</span></div></div>
+      <div class="note">Standaardformaat 85 × 55 mm. De gekleurde rand bovenaan is de enige versiering — oranje op donker, ultramarijn op cream.</div>
+    </div>
+  </section>
+
+<section class="band ink">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">Openstaande keuze</div>
+        <div class="stack g16">
+          <h2>Het logo staat het sterkst op donker. De header is licht.</h2>
+          <p class="lead">Drie manieren om dat op te lossen, van links naar rechts ingrijpender. Ze zijn alle drie verdedigbaar — het is een keuze over hoe zwaar de bovenrand van de site mag wegen.</p>
+        </div>
+      </div>
+      <div class="hvars">
+        <div class="hvar"><div class="hbar" style="background:#F4F2EA;border-color:rgba(23,26,46,.14)"><div class="hbrand"><svg viewBox="26 44 432 330" style="width:34px;height:auto" aria-hidden="true"><use href="#ww" x="26" y="44" width="432" height="330"/></svg><b style="color:#171A2E">WiskundeWinkel</b></div><div class="hnav" style="color:rgba(23,26,46,.66)">Projectdag&nbsp;&nbsp;Spellen&nbsp;&nbsp;Voor docenten&nbsp;&nbsp;Over ons</div><span class="hcta">Plan een projectdag</span></div><div class="hmeta"><b>1 · Zoals het nu is</b><span>Het logo staat op chalk. Werkt, maar de kleuren zijn het minst fel.</span></div></div>
+        <div class="hvar"><div class="hbar" style="background:#F4F2EA;border-color:rgba(23,26,46,.14)"><div class="hbrand"><span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#171A2E;flex:none"><svg viewBox="26 44 432 330" style="width:21px;height:auto" aria-hidden="true"><use href="#ww" x="26" y="44" width="432" height="330"/></svg></span><b style="color:#171A2E">WiskundeWinkel</b></div><div class="hnav" style="color:rgba(23,26,46,.66)">Projectdag&nbsp;&nbsp;Spellen&nbsp;&nbsp;Voor docenten&nbsp;&nbsp;Over ons</div><span class="hcta">Plan een projectdag</span></div><div class="hmeta"><b>2 · Logo in een tegel</b><span>Alleen het merkteken krijgt zijn donkere grond. De site blijft licht.</span></div></div>
+        <div class="hvar"><div class="hbar" style="background:#171A2E;border-color:rgba(244,242,234,.14)"><div class="hbrand"><svg viewBox="26 44 432 330" style="width:34px;height:auto" aria-hidden="true"><use href="#ww" x="26" y="44" width="432" height="330"/></svg><b style="color:#F4F2EA">WiskundeWinkel</b></div><div class="hnav" style="color:rgba(244,242,234,.64)">Projectdag&nbsp;&nbsp;Spellen&nbsp;&nbsp;Voor docenten&nbsp;&nbsp;Over ons</div><span class="hcta">Plan een projectdag</span></div><div class="hmeta"><b>3 · Donkere balk</b><span>De hele header wordt inkt. Zwaarste ingreep, sterkste bovenrand.</span></div></div>
+      </div>
+      <div class="verdict" style="border-color:var(--tangerine)"><b>Mijn advies: optie 2.</b> Het is de kleinste ingreep met de grootste opbrengst, en het levert meteen iets op wat we sowieso nog nodig hebben: een favicon en een app-icoon. Vijf losse stukken vallen onder 32&nbsp;px uit elkaar, maar in een tegel niet — de tegel geeft ze een rand om tegenaan te staan. Diezelfde tegel is daarna ook de social-avatar, de sticker en de magneet.<br><br><b>Optie 3</b> is de betere keuze als je wilt dat de site zwaarder en stelliger aanvoelt. Het risico is dat de donkere balk gaat concurreren met de kop eronder, en dat de site zijn luchtige eerste indruk verliest — precies de indruk waarop hij is gebouwd.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack g40">
+      <div class="shead">
+        <div class="eyebrow">Regels</div>
+        <h2>Vier dingen die het kapotmaken.</h2>
+      </div>
+      <table class="spec">
+        <tbody>
+          <tr><th>De kieren dichtschuiven</th><td>De ruimte tussen de stukken is het logo. Schuiven ze tegen elkaar, dan is het geen puzzel meer maar een gekleurde W.</td></tr>
+          <tr><th>De nok hoekig maken</th><td>De nok linksboven en de uitsparing rechtsonder zijn rond. Worden ze bij het vereenvoudigen hoekig, dan verdwijnt het puzzelidee.</td></tr>
+          <tr><th>Verloop of schaduw toevoegen</th><td>Het logo is plat. Een verloop haalt het weg bij de rest van de huisstijl en maakt borduren en stansen onnodig duur.</td></tr>
+          <tr><th>Op een gekleurde grond in vijf kleuren</th><td>Op ultramarijn verdwijnt het blauwe stuk. Gebruik daar de versie in één kleur.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="ftr">
+  <div class="wrap" style="padding-block:clamp(48px,6vw,80px) 0;padding-bottom:0">
+    <div class="ftr-grid">
+      <div class="stack g16">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg class="mark" viewBox="26 44 432 330" style="width:38px;height:29px" aria-hidden="true"><path d="M55.0,61.2 L115.5,61.0 L119.9,61.9 L121.8,65.0 L121.8,71.5 L115.1,92.0 L114.0,98.5 L114.2,106.0 L116.4,111.5 L122.0,116.8 L127.5,118.5 L132.5,118.1 L147.0,113.2 L154.0,113.6 L162.5,117.7 L166.6,122.0 L168.6,125.5 L171.2,134.0 L170.4,141.5 L166.3,151.5 L163.5,154.9 L161.0,156.7 L154.5,159.4 L147.5,160.3 L141.5,158.6 L132.0,152.3 L127.0,151.0 L121.5,152.6 L118.3,156.0 L117.5,159.0 L118.0,163.5 L125.1,187.5 L131.4,205.0 L131.5,206.3 L130.4,207.6 L97.0,208.0 L82.5,209.2 L80.7,208.6 L79.0,206.5 L67.1,172.5 L57.4,140.0 L43.5,99.5 L36.7,76.0 L32.5,64.0 L32.6,62.8 L34.0,62.1 L55.0,61.2 Z" fill="#FF6A1F"/><path d="M246.5,61.2 L255.0,61.2 L260.5,63.3 L266.1,68.0 L271.0,75.5 L316.7,194.5 L317.5,198.5 L317.5,206.5 L316.3,208.3 L266.5,208.2 L263.6,205.0 L255.8,187.0 L251.8,181.0 L249.5,179.4 L247.7,180.1 L245.7,183.0 L235.0,205.5 L232.9,207.7 L185.0,208.5 L182.6,208.2 L181.3,207.2 L181.4,205.0 L185.8,193.0 L216.7,112.5 L220.5,99.0 L225.0,87.5 L228.4,75.0 L232.4,69.0 L235.0,66.4 L240.5,63.1 L246.5,61.2 Z" fill="#00C98D"/><path d="M348.0,61.7 L368.5,61.5 L415.5,62.5 L469.5,62.0 L471.4,62.8 L471.4,65.5 L466.6,79.0 L461.9,96.5 L439.8,162.0 L439.1,166.5 L433.5,182.0 L430.6,193.5 L423.7,208.2 L394.0,208.5 L375.5,209.5 L373.2,209.1 L371.9,207.8 L371.9,204.5 L377.1,186.0 L382.4,170.0 L388.1,156.0 L400.4,116.6 L398.5,114.8 L390.0,114.0 L337.0,113.7 L328.5,111.8 L320.8,106.7 L318.7,104.0 L318.0,101.0 L318.0,75.0 L318.9,72.0 L323.0,67.9 L328.5,64.8 L340.5,62.2 L348.0,61.7 Z" fill="#3B37FF"/><path d="M227.0,221.4 L230.3,222.1 L230.8,224.5 L228.8,228.5 L225.7,238.5 L220.8,250.0 L217.2,261.5 L205.1,293.0 L203.9,298.0 L199.7,307.0 L192.9,326.0 L190.1,331.5 L179.7,364.0 L175.7,372.0 L173.9,373.9 L171.5,374.5 L148.0,375.0 L137.1,373.9 L135.2,372.0 L132.2,365.5 L130.3,358.0 L122.7,338.5 L110.3,301.0 L102.8,281.5 L96.2,259.5 L90.8,246.5 L85.0,229.5 L84.6,223.2 L87.0,222.0 L106.5,221.5 L136.0,221.5 L138.3,222.1 L139.6,224.0 L143.5,238.0 L150.7,256.5 L154.3,268.5 L156.1,270.9 L157.6,269.5 L164.2,253.5 L174.5,223.5 L175.7,222.1 L177.5,221.5 L227.0,221.4 Z" fill="#FF5C9A"/><path d="M282.5,221.2 L324.5,221.0 L326.8,221.6 L327.9,223.1 L333.9,240.5 L343.7,263.5 L346.0,272.5 L347.0,273.4 L348.8,271.0 L352.4,258.5 L357.2,246.5 L361.8,231.5 L364.9,223.5 L366.2,222.1 L377.5,221.0 L416.5,221.0 L420.2,222.3 L420.7,224.5 L419.4,231.5 L410.6,258.5 L409.1,266.0 L396.2,300.0 L381.0,346.0 L375.7,364.5 L373.1,370.5 L370.0,373.5 L366.5,374.5 L350.0,375.0 L331.0,374.5 L325.5,372.7 L321.7,369.0 L319.1,364.0 L316.1,353.5 L315.5,348.0 L316.6,342.0 L318.6,339.2 L328.5,334.6 L334.8,328.5 L338.6,322.0 L339.3,318.0 L339.1,315.0 L336.5,311.2 L334.0,309.9 L331.0,309.5 L324.5,310.3 L313.5,317.6 L308.0,319.4 L301.5,319.0 L299.3,317.6 L297.3,315.0 L293.5,307.8 L291.8,303.0 L290.2,297.0 L289.9,290.5 L288.6,285.0 L281.3,265.0 L277.3,252.0 L271.7,238.5 L268.5,228.5 L268.2,223.6 L269.6,222.1 L282.5,221.2 Z" fill="#6E6BFF"/></svg>
+          <span style="font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.035em">WiskundeWinkel</span>
+        </div>
+        <p style="color:var(--on-ink-dim);font-size:.93rem;max-width:34ch">Projectdagen, studiedagen en trainingen die laten zien dat wiskunde iets is dat je meemaakt.</p>
+        <a href="mailto:info@wiskundewinkel.nl" style="color:var(--tangerine);text-decoration:none;font-size:.93rem">info@wiskundewinkel.nl</a>
+      </div>
+      <div><h4>Aanbod</h4><ul>
+        <li><button data-go="projectdag">Projectdag</button></li>
+        <li><button data-go="spellen">Spellen</button></li>
+        <li><button data-go="docenten">Voor docenten</button></li>
+        <li><button data-go="contact">Prijzen &amp; offerte</button></li>
+      </ul></div>
+      <div><h4>Beginnen</h4><ul>
+        <li><button data-go="contact">Gratis account</button></li>
+        <li><button data-go="contact">Maandelijks minispel</button></li>
+        <li><button data-go="contact">Alles op één A4</button></li>
+        <li><button data-go="contact">Plan een intake</button></li>
+      </ul></div>
+      <div><h4>Over</h4><ul>
+        <li><button data-go="over">Over ons</button></li>
+        <li><button data-go="system">Designsysteem</button></li>
+        <li><button data-go="logolab">Het logo</button></li>
+        <li><a href="mailto:info@wiskundewinkel.nl">Contact</a></li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="ftr-btm">
+    <span>WiskundeWinkel · opgericht 2020 · Nederland</span>
+    <span>Ontwerpconcept — niet de live site</span>
+  </div></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IMG = "img/";
+
+  /* ─────────── data ─────────── */
+  var ROOMS = [
+    { t:"Samenwerken", img:"samenwerken",
+      alt:"Leerlingen buigen zich samen over opdrachtkaarten op een tafel",
+      d:"Niemand heeft in z'n eentje genoeg informatie om eruit te komen. Praten is dus niet iets wat de docent vraagt, maar iets wat het spel afdwingt.",
+      tags:["Samenwerken"] },
+    { t:"Logisch redeneren", img:"redeneren",
+      alt:"Drie leerlingen tekenen samen een cirkelpatroon op een whiteboard",
+      d:"Een patroon zien, de regel erachter snappen, en dan gokken wat er daarna komt. Hier heeft vaak de leerling het als eerste door die denkt dat hij slecht is in wiskunde.",
+      tags:["Logisch redeneren"] },
+    { t:"Bewegen", img:"bewegen",
+      alt:"Leerlingen zitten gehurkt op de grond en leggen kaarten in een volgorde",
+      d:"De opdracht ligt op de grond. Je lost hem op door te lopen, te leggen en te sjouwen. Er wordt in dit lokaal vrijwel niet gezeten.",
+      tags:["Bewegen"] },
+    { t:"Werken met materialen", img:"meten",
+      alt:"Maatbekers met oranje vloeistof op een tafel tijdens een meetopdracht",
+      d:"Meten, schatten en verdelen met spullen die echt omvallen. Inhoud en verhouding worden een stuk minder abstract als je ze vast kunt pakken.",
+      tags:["Werken met materialen"] },
+    { t:"Uitleggen", img:"theater",
+      alt:"Twee begeleiders in kostuum spelen een scène tijdens een projectdag",
+      d:"Eén teamlid ziet de oplossing en mag hem alleen uitleggen, niet laten zien. Dat is meteen de lastigste opdracht van de dag — en de leukste om naar te kijken.",
+      tags:["Uitleggen"] },
+    { t:"Overleggen", img:"overleggen",
+      alt:"Leerlingen overleggen bij een opdracht aan de muur onder begeleiding van een docent",
+      d:"Je hebt te weinig tijd voor alle opdrachten, dus je moet kiezen. Welke pak je, welke laat je liggen? De wiskunde zit hier in de keuze, niet in de som.",
+      tags:["Overleggen"] }
+  ];
+
+  var GAMES = [
+    { n:"MATHLAND", c:"#3B37FF", cls:"a", img:"vloer", short:"De klassieker. Van lokaal naar lokaal.",
+      d:"De klassieker. Leerlingen gaan van lokaal naar lokaal en doen rekenen en wiskunde op allerlei creatieve en energieke manieren. Moge het beste team winnen.",
+      m:"Klas 1–4 · 50–270 leerlingen · alle niveaus" },
+    { n:"Marsmensen", c:"#00C98D", cls:"b", img:"handen", short:"Een kolonie opzetten op Mars.",
+      d:"Een kolonie opzetten op een planeet waar niets vanzelf spreekt. Verhoudingen, schaal en logistiek worden urgent zodra er mensen van afhangen. Twee jaar op rij gespeeld op de OSG Bijlmer.",
+      m:"Havo/vwo 3 · simulatie" },
+    { n:"SHEEDZ", c:"#FF5C9A", cls:"c", img:"bewegen", short:"Sneller en luider dan de rest.",
+      d:"Sneller, luider en competitiever dan de rest. Gedraaid op het Candea College en tijdens een volle projectweek op het Sint Maartenscollege in Maastricht.",
+      m:"Onderbouw · hoog tempo" },
+    { n:"Maatwerk", c:"#FF6A1F", cls:"d", img:"kaarten", short:"Een spel om jullie school heen gebouwd.",
+      d:"Een spel dat we om jullie school heen bouwen — een stad, een thema, een jubileum. Het Montessori Lyceum Pax voert zijn eigen spel elk jaar opnieuw uit. Ook Het Amsterdam Spel begon zo.",
+      m:"Op aanvraag · eigen thema" }
+  ];
+
+  var SCHOOLS = [
+    ["Nuborgh College","Elburg","270 leerlingen · 5 havo/vwo"],
+    ["Candea College","Duiven","2 projectdagen · 150 eersteklassers"],
+    ["Dongemond College","Made","Studiedag-escaperoom · 150 docenten"],
+    ["Sint Maartenscollege","Maastricht","Volle projectweek · klas 1 &amp; 2"],
+    ["Purmerends Scholengroep","Purmerend","100 havo + 100 vwo"],
+    ["Da Vinci College","Purmerend","200 leerlingen · havo 3"],
+    ["Insula College","Dordrecht","200 leerlingen · havo/vwo 2"],
+    ["SC Delfland","Delft","2 data · 110 leerlingen vmbo b/k/t"],
+    ["Montessori Lyceum Oostpoort","Amsterdam","Het Amsterdam Spel · 110 leerlingen"],
+    ["OSG Bijlmer","Amsterdam","Marsmensen · 2 jaar op rij"],
+    ["Montessori Lyceum Pax","Amsterdam","Eigen spel op maat · jaarlijks"],
+    ["Vossius Gymnasium","Amsterdam","Workshop gamification · 20 docenten"],
+    ["Groevenbeek","Ermelo","2 projectdagen"],
+    ["Dali College","Heemskerk","Wiskundedag · alle eersteklassers"],
+    ["VSO De Brouwerij","Speciaal onderwijs","2 parallelle uitvoeringen"]
+  ];
+
+  /* ─────────── helpers ─────────── */
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+  /* ─────────── render lists ─────────── */
+  function renderGames(el, extra){
+    if(!el) return;
+    var html = GAMES.map(function(g){
+      return '<article class="game '+g.cls+'" style="--gc:'+g.c+'">'+
+        '<svg class="rt" viewBox="0 0 60 26" aria-hidden="true">'+
+          '<path d="M5,6 L18,21 L30,6 L42,21 L55,6"/>'+
+          '<circle cx="5" cy="6" r="3.4"/><circle cx="30" cy="6" r="3.4"/>'+
+          '<circle cx="55" cy="6" r="3.4"/><circle cx="18" cy="21" r="3.4"/>'+
+          '<circle cx="42" cy="21" r="3.4"/></svg>'+
+        '<h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta">'+g.m+'</div></article>';
+    }).join("");
+    if(extra){
+      html += '<article class="game" style="--gc:#171A2E;grid-column:1/-1">'+
+        '<h3>Iets anders in gedachten?</h3>'+
+        '<p>De meeste spellen begonnen als een vraag van een school die iets wilde wat nog niet bestond. Vertel wat er speelt — een jubileum, een thema, een jaarlaag die vastloopt — dan bouwen we er een dag omheen. Zo zijn de meeste van onze spellen ontstaan.</p>'+
+        '<div class="meta">Vertel het ons</div></article>';
+    }
+    el.innerHTML = html;
+  }
+
+  function renderGamesHome(){
+    var el = $("#gamehome"); if(!el) return;
+    el.innerHTML = GAMES.map(function(g){
+      return '<button class="gtile" style="--gc:'+g.c+'" data-go="spellen">'+
+        '<span class="bar"></span>'+
+        '<img src="img/'+g.img+'.jpg" alt="'+g.n+'">'+
+        '<span class="ov"><h3>'+g.n+'</h3><p>'+g.short+'</p></span></button>';
+    }).join("");
+  }
+
+  function renderMarquee(){
+    var t = $("#mqtrack"); if(!t) return;
+    t.innerHTML = t.innerHTML + t.innerHTML;   // seamless loop
+  }
+
+  function renderWall(){
+    var w = $("#wall"); if(!w) return;
+    w.innerHTML = SCHOOLS.map(function(s){
+      return '<div class="school"><b>'+s[0]+'</b><span>'+s[1]+'</span><i>'+s[2]+'</i></div>';
+    }).join("");
+  }
+
+  /* ─────────── rooms tablist ─────────── */
+  function renderRooms(){
+    var list = $("#roomlist"), panel = $("#roompanel");
+    if(!list || !panel) return;
+    list.innerHTML = ROOMS.map(function(r,i){
+      return '<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+
+        '<span class="n">'+("0"+(i+1)).slice(-2)+'</span>'+
+        '<span class="t">'+r.t+'</span><span class="nd"></span></button>';
+    }).join("");
+    function paint(i){
+      var r = ROOMS[i];
+      panel.innerHTML = '<img src="'+IMG+r.img+'.jpg" alt="'+r.alt+'">'+
+        '<div class="body"><h3>'+r.t+'</h3><p>'+r.d+'</p><div class="tags">'+
+        r.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("")+
+        '</div></div>';
+      if(!RM){ panel.classList.remove("fade-sw"); void panel.offsetWidth; panel.classList.add("fade-sw"); }
+    }
+    list.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-i]"); if(!b) return;
+      $$("button",list).forEach(function(x){ x.setAttribute("aria-selected", x===b); });
+      paint(+b.dataset.i);
+    });
+    paint(0);
+  }
+
+  /* ─────────── the route puzzle ─────────── */
+  var GRID = [[7,2,9],[4,6,1],[3,8,5]], TARGET = 20, NEED = 4;
+  function initPuzzle(){
+    var g = $("#pgrid"); if(!g) return;
+    var picked = [];
+    var TEAM = ["#3B37FF","#FF6A1F","#00C98D","#FF5C9A"];
+    g.innerHTML = GRID.map(function(row,r){
+      return row.map(function(v,c){
+        var no = r*3 + c + 1;
+        return '<button class="pcell" type="button" data-r="'+r+'" data-c="'+c+'" '+
+               'data-v="'+v+'" aria-label="Lokaal '+no+', waarde '+v+'">'+
+               '<span class="rl">L'+no+'</span>'+v+'</button>';
+      }).join("");
+    }).join("") +
+      '<svg class="proute" id="proute" aria-hidden="true"><polyline points=""/></svg>' +
+      '<div class="walker" id="walker" aria-hidden="true">' +
+        '<svg viewBox="0 0 30 30"><circle cx="15" cy="8" r="5" fill="#F4F2EA"/>' +
+        '<rect x="11" y="14" width="8" height="11" rx="4" fill="#F4F2EA"/></svg></div>';
+
+    var tot = $("#ptot"), meta = $("#pmeta"), msg = $("#pmsg"),
+        win = $("#pwin"), intro = $("#pintro");
+
+    function adjacent(a,b){ return Math.abs(a.r-b.r) + Math.abs(a.c-b.c) === 1; }
+    function sum(){ return picked.reduce(function(s,p){ return s+p.v; },0); }
+
+    function draw(){
+      var s = sum(), done = picked.length === NEED, ok = done && s === TARGET;
+      var cells = $$(".pcell",g), pts = [];
+      cells.forEach(function(el){
+        var i = picked.findIndex(function(p){ return p.r==el.dataset.r && p.c==el.dataset.c; });
+        if(i > -1){
+          el.dataset.on = "1"; el.dataset.order = i+1;
+          el.style.setProperty("--c", TEAM[i % TEAM.length]);
+          pts[i] = [el.offsetLeft + el.offsetWidth/2, el.offsetTop + el.offsetHeight/2];
+        } else {
+          delete el.dataset.on; delete el.dataset.order; el.style.removeProperty("--c");
+        }
+        el.classList.toggle("win", ok && i > -1);
+        if(ok && i > -1) el.style.animationDelay = (i*0.09)+"s";
+        else el.style.animationDelay = "";
+      });
+      var pl = g.querySelector("#proute polyline");
+      if(pl) pl.setAttribute("points", pts.map(function(p){ return p.join(","); }).join(" "));
+      var wk = g.querySelector("#walker");
+      if(wk){
+        if(pts.length){
+          var last = pts[pts.length-1];
+          wk.style.left = last[0]+"px"; wk.style.top = last[1]+"px";
+          wk.classList.add("on");
+        } else wk.classList.remove("on");
+      }
+      tot.textContent = s;
+      tot.classList.toggle("ok", ok);
+      meta.textContent = picked.length + " van " + NEED + " lokalen · doel " + TARGET;
+      if(ok){
+        intro.classList.add("hide"); win.classList.add("show");
+      } else {
+        intro.classList.remove("hide"); win.classList.remove("show");
+        if(done) msg.textContent = "Vier lokalen, maar je komt op " + s + ". Klik het laatste lokaal aan om terug te gaan.";
+        else if(picked.length) msg.textContent = "Tot nu toe " + s + ". Nog " + (NEED-picked.length) + " lokalen te gaan.";
+        else msg.textContent = "Er zijn meerdere routes die kloppen. Dat is geen toeval.";
+      }
+    }
+
+    g.addEventListener("click", function(e){
+      var b = e.target.closest(".pcell"); if(!b) return;
+      var cell = { r:+b.dataset.r, c:+b.dataset.c, v:+b.dataset.v };
+      var last = picked[picked.length-1];
+      if(last && last.r===cell.r && last.c===cell.c){ picked.pop(); draw(); return; }
+      if(picked.some(function(p){ return p.r===cell.r && p.c===cell.c; })) return;
+      if(picked.length >= NEED) return;
+      if(last && !adjacent(last,cell)){
+        msg.textContent = "Je kunt niet dwars door de muur — alleen naar een lokaal ernaast.";
+        return;
+      }
+      picked.push(cell); draw();
+    });
+    window.addEventListener("resize", function(){ draw(); });
+    var rst = $("#preset");
+    if(rst) rst.addEventListener("click", function(){ picked = []; draw(); });
+    draw();
+  }
+
+  /* ─────────── forms (prototype: no data leaves the page) ─────────── */
+  function initForms(){
+    var mf = $("#mailform");
+    if(mf) mf.addEventListener("submit", function(e){
+      e.preventDefault();
+      var v = $("#mailin").value.trim(), fine = $("#mailfine");
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){
+        fine.textContent = "Vul een geldig e-mailadres in."; return;
+      }
+      mf.innerHTML = '<span class="mailok">Genoteerd. Het eerste spel komt volgende maand.</span>';
+      fine.textContent = "Ontwerpconcept — er wordt niets verstuurd of opgeslagen.";
+    });
+    var inf = $("#intakeform");
+    if(inf) inf.addEventListener("submit", function(e){
+      e.preventDefault();
+      var fine = $("#intakefine");
+      var mail = $("#f-mail").value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){
+        fine.textContent = "Vul een geldig e-mailadres in zodat we kunnen antwoorden."; return;
+      }
+      inf.innerHTML = '<div class="eyebrow">Verstuurd</div>'+
+        '<h3 style="font-size:1.35rem">Dank je. Je hoort snel van Jessie.</h3>'+
+        '<p style="color:var(--on-chalk-dim)">In de tussentijd kun je alvast een gratis minispel in je eigen les proberen.</p>'+
+        '<span style="font-family:var(--mono);font-size:.68rem;color:var(--on-chalk-faint)">Ontwerpconcept — er wordt niets verstuurd of opgeslagen.</span>';
+    });
+  }
+
+  /* ─────────── counters ─────────── */
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done = "1";
+    var to = +el.dataset.count, sfx = el.dataset.suffix || "";
+    if(RM){ el.textContent = to + sfx; return; }
+    var t0 = performance.now(), dur = 1100;
+    (function tick(now){
+      var p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(to*e) + (p===1 ? sfx : "");
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* ─────────── travelling node on the hero route ─────────── */
+  function initTraveller(){
+    var svg = $("#heroroute"), dot = $("#heroTrav");
+    if(!svg || !dot || RM) return;
+    var path = svg.querySelector("path"), len = path.getTotalLength(), t0 = null;
+    function step(now){
+      if(!t0) t0 = now;
+      var p = ((now - t0) / 9000) % 1;
+      var pt = path.getPointAtLength(p * len);
+      dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ─────────── reveal (only what starts below the fold) ─────────── */
+  var SEL = ".shead,.steps,.games,.proof,.wall,.split,.next,.stops,.puzzle,.figs," +
+            ".spec,.faq,.rail,.manifesto,.logobox,.swatches,.pri,.hero-grid,.note,.typerow";
+  function initReveal(page){
+    var io = null;
+    if("IntersectionObserver" in window){
+      io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting) return;
+          var el = en.target;
+          el.classList.add("rev"); el.classList.remove("pre");
+          $$("[data-circle]",el).forEach(function(c){ c.classList.add("drawn"); });
+          $$("[data-struck]",el).forEach(function(c){ c.classList.add("drawn"); });
+          $$("[data-count]",el).forEach(countUp);
+          if(el.matches("[data-stepwrap],[data-ladder]")) el.classList.add("drawn");
+          io.unobserve(el);
+        });
+      }, { rootMargin:"0px 0px -8% 0px", threshold:0.08 });
+    }
+    $$(SEL + ",[data-stepwrap],[data-ladder]", page).forEach(function(el){
+      var below = el.getBoundingClientRect().top > window.innerHeight * 0.92;
+      if(!io){
+        el.classList.add("drawn");
+        $$("[data-circle],[data-struck]",el).forEach(function(c){ c.classList.add("drawn"); });
+        $$("[data-count]",el).forEach(countUp);
+        return;
+      }
+      if(below && !RM) el.classList.add("pre","rev");
+      io.observe(el);
+    });
+  }
+
+  /* ─────────── router ─────────── */
+  function go(name){
+    var target = $("#page-" + name);
+    if(!target){ name = "home"; target = $("#page-home"); }
+    $$(".page").forEach(function(p){ p.classList.toggle("active", p === target); });
+    $$("#nav button").forEach(function(b){
+      b.setAttribute("aria-current", b.dataset.go === name);
+    });
+    $("#nav").classList.remove("open");
+    $("#burger").setAttribute("aria-expanded","false");
+    window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" });
+    initReveal(target);
+    if(name === "spellen") renderGames($("#gamegrid2"), true);
+    try { history.replaceState(null,"","#"+name); } catch(e){}
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-go]");
+    if(!b) return;
+    e.preventDefault();
+    go(b.dataset.go);
+  });
+
+  $("#burger").addEventListener("click", function(){
+    var n = $("#nav"), open = n.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
+
+  /* ─────────── boot ─────────── */
+  renderGamesHome();
+  renderMarquee();
+  renderWall();
+  renderRooms();
+  initPuzzle();
+  initForms();
+  initTraveller();
+
+  var start = (location.hash || "#home").slice(1);
+  if($("#page-" + start) && start !== "home"){ go(start); }
+  else {
+    $$("#nav button").forEach(function(b){
+      b.setAttribute("aria-current", b.dataset.go === "home");
+    });
+    initReveal($("#page-home"));
+  }
+
+  // hero flourish runs once, from a visible resting state
+  requestAnimationFrame(function(){
+    var hr = $("#heroroute"); if(hr) hr.classList.add("drawn");
+    $$("#page-home .hero [data-circle]").forEach(function(c){
+      setTimeout(function(){ c.classList.add("drawn"); }, 420);
+    });
+  });
+})();
+</script>
+
+</body></html>
